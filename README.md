@@ -11,4 +11,4 @@ Open `index.html` in a browser to see it.
 ## Still to fill in
 
 Search the pages for `class="todo` to find every dashed box waiting for words or a picture.
-To hide whatever is unfinished, change `<html lang="en">` to `<html lang="en" class="launch">` on each page.
+They are hidden for now. To show them again, remove `class="launch"` from the `<html>` tag at the top of each page.
