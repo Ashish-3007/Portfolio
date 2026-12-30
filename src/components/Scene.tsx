@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-type Props = { id: string; unfinished?: boolean; children: ReactNode };
+type Props = { id: string; children: ReactNode };
 
 // A section that appears when it reaches the middle of the screen and fades when it leaves.
-export default function Scene({ id, unfinished, children }: Props) {
+export default function Scene({ id, children }: Props) {
   const ref = useRef<HTMLElement>(null);
   const [state, setState] = useState<"" | "in" | "past">("");
 
@@ -21,7 +21,7 @@ export default function Scene({ id, unfinished, children }: Props) {
     return () => watcher.disconnect();
   }, []);
 
-  const className = ["scene", unfinished && "unfinished", state].filter(Boolean).join(" ");
+  const className = ["scene", state].filter(Boolean).join(" ");
   return (
     <section id={id} ref={ref} className={className}>
       {children}

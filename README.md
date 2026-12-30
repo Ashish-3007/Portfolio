@@ -17,13 +17,13 @@ Then open http://localhost:3000.
 
 ## Where things are
 
-- `src/app/`: one folder per page (`about`, `work`, `contact`, `arc`). The home page is `src/app/page.tsx`.
-- `src/app/globals.css`: the look. Colours, glass and the background picture are at the top.
-- `src/components/`: the nav bar, the footer, sections that appear on scroll, and the sideways row of projects.
+- `src/app/page.tsx`: the home page. It is one bento grid, and each `<Tile>` is a box in it.
+- `src/app/arc/page.tsx`: the ARC case study.
+- `src/app/globals.css`: the look. Colours, glass and the background picture are at the top. The three bento layouts (phone, tablet, desktop) are drawn as words under `.bento`, so you can move a tile by moving its word.
+- `src/lib/sections.ts`: lights up About, Work or Contact when its nav button is clicked. A tile joins a section with `section="about"`.
 - `src/lib/site.ts`: email, résumé and profile links, used by every page.
-- `src/images/meadow.webp`: the background picture. Replace it with a wider one (2560 px or more) under the same name.
+- `src/images/`: `ash.webp` is the portrait and `meadow.webp` is the background. Replace the background with a wider one (2560 px or more) under the same name.
 
-## Still to fill in
+## Still to do
 
-Search `src/app` for `className="todo` to find every dashed box waiting for words or a picture.
-They are hidden for now. To show them, set `showUnfinished` to `true` in `src/lib/site.ts`.
+Navora, Skipper and UUNS have no case study page yet, so only the ARC square opens one.

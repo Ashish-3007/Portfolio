@@ -1,10 +1,11 @@
 /* Change the look here */
 :root {
-  --cream: #faf6ea;
-  --soft: #dedac9;
+  --cream: #fff9ea;
+  --soft: #f6f0de;
   --dark: #141a10;
-  --glass: rgba(20, 26, 16, 0.66); /* lower the last number for lighter glass */
-  --glass-blur: 20px;
+  --glass: rgba(24, 30, 18, 0.56); /* lower the last number for clearer glass */
+  --glass-card: rgba(32, 39, 23, 0.52); /* the project squares */
+  --glass-blur: 3px;
   --card: rgba(255, 255, 255, 0.09);
   --line: rgba(255, 255, 255, 0.28);
   --picture: url("../images/meadow.webp");
@@ -26,7 +27,7 @@ body {
     19px/1.5 var(--font-jost),
     "Century Gothic",
     sans-serif;
-  overflow-x: clip;
+  text-shadow: 0 1px 3px rgba(10, 14, 6, 0.55);
 }
 h1,
 h2,
@@ -88,11 +89,11 @@ a {
 
 .glass {
   padding: clamp(22px, 3.6vw, 52px);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.34);
   border-radius: clamp(20px, 2vw, 28px);
   background: var(--glass);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.25);
-  backdrop-filter: blur(var(--glass-blur)) saturate(1.25);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
 }
 
 /* Nav bar */
@@ -101,11 +102,12 @@ a {
   top: 12px;
   z-index: 10;
   height: 0;
-  max-width: 1240px;
+  max-width: 1360px;
   margin: 0 auto;
-  padding: 0 var(--edge);
+  padding: 0 16px;
 }
 .bar .glass {
+  background: rgba(18, 24, 14, 0.72);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -209,6 +211,7 @@ a {
   color: var(--dark);
   font-weight: 500;
   text-decoration: none;
+  text-shadow: none;
   transition: transform 0.2s;
 }
 .button:hover {
@@ -222,141 +225,307 @@ a {
 }
 
 /* Layouts */
-.columns,
-.halves,
 .split {
   display: grid;
-  margin-top: 32px;
-}
-.columns {
-  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
-  gap: clamp(20px, 3vw, 36px) clamp(14px, 2vw, 28px);
-}
-.halves {
-  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-  gap: clamp(26px, 3vw, 40px) 64px;
-}
-.split {
   grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
   gap: clamp(26px, 3vw, 40px) clamp(36px, 5vw, 72px);
   align-items: center;
-  margin-top: 0;
 }
-.halves h2,
-.halves h3 {
-  font-size: 19px;
-  font-weight: 600;
-  letter-spacing: 0;
-  line-height: 1.35;
-  margin-bottom: -10px;
-}
-.roles li {
-  border-top: 2px solid var(--cream);
-  padding-top: 14px;
-}
-.rows {
-  margin-top: 28px;
-}
-.rows > li {
-  border-top: 1px solid var(--line);
-}
-.row {
+/* The home page: one bento grid. Each word is a tile, see app/page.tsx */
+.bento {
+  --gap: 10px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-  gap: 4px 32px;
-  padding: 18px 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    "intro intro"
+    "photo window"
+    "story story"
+    "experience experience"
+    "navora arc"
+    "skipper uuns"
+    "connect connect"
+    "find find";
+  gap: var(--gap);
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 82px 16px 16px;
+  font-size: 17px;
+  line-height: 1.45;
 }
-a.row {
-  align-items: baseline;
-  text-decoration: none;
+.tile {
+  min-width: 0;
+  scroll-margin-top: 82px;
+  transition:
+    opacity 0.35s ease,
+    box-shadow 0.35s ease;
 }
-a.row span:first-child {
-  font-size: 24px;
-  font-weight: 500;
-}
-a.row span:last-child {
-  color: var(--soft);
-  text-decoration: underline;
-}
-.rows + .button {
-  margin-top: 28px;
-}
-
-/* Project squares */
-.projects-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  margin-bottom: 28px;
-}
-.arrows {
-  display: flex;
-  gap: 8px;
-  flex: none;
-}
-.arrows button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 2px solid var(--cream);
-  border-radius: 50%;
-  background: none;
-  color: inherit;
-  cursor: pointer;
-}
-.arrows button:disabled {
-  opacity: 0.35;
-  cursor: default;
-}
-.track {
-  position: relative;
-  display: flex;
-  gap: 24px;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  border-radius: 14px;
-}
-.track::-webkit-scrollbar {
-  display: none;
-}
-.track > li {
-  flex: none;
-  width: min(400px, 66vw, 62vh);
-  min-width: 240px;
-  scroll-snap-align: start;
-}
-.card {
+.tile.glass {
   display: flex;
   flex-direction: column;
-  aspect-ratio: 1;
-  padding: clamp(20px, 2.2vw, 32px);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--card);
-  text-decoration: none;
-  transition: background 0.2s;
+  padding: 20px;
+  border-radius: 24px;
 }
-.card:hover {
-  background: rgba(255, 255, 255, 0.17);
+.bento h1 {
+  font-size: clamp(36px, 10vw, 62px);
+  line-height: 1.03;
 }
-.card:focus-visible {
-  outline-offset: -4px;
+.bento h2 {
+  font-size: 27px;
 }
-.card > div {
-  flex: 1;
-  min-height: 0;
+.bento h3 {
+  font-size: 17px;
+  font-weight: 600;
+}
+.bento strong {
+  font-weight: 600;
+}
+.bento .button {
+  min-height: 46px;
+  padding: 0 22px;
+}
+.intro.tile {
+  justify-content: space-between;
+  gap: 18px;
+}
+.bento .lead {
+  font-size: 1em;
+}
+.photo {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 24px;
+  aspect-ratio: 174 / 214;
+}
+.photo img {
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+.window {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 24px;
 }
-.card h3 {
-  font-size: clamp(24px, 2.2vw, 30px);
-  line-height: 1.2;
+.window .caption {
+  display: none;
+}
+.story {
+  gap: 12px;
+}
+.roles {
+  display: grid;
+  gap: 14px 28px;
+  margin-top: 14px;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.tile.card {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 14px;
+  background: var(--glass-card);
+}
+.card .pair,
+.card .screens {
+  margin: auto 0;
+}
+.card .screens {
+  gap: 6px;
+}
+.card img {
+  border-radius: 5px;
+}
+.card h2 {
+  font-size: 21px;
+}
+.card h2 a {
+  text-decoration: none;
+}
+/* The whole square opens the case study */
+.card h2 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+}
+.card:has(a):hover {
+  background: rgba(70, 80, 50, 0.42);
+}
+.card h2 a:focus-visible {
+  outline: none;
+}
+.card h2 a:focus-visible::after {
+  outline: 3px solid var(--cream);
+  outline-offset: 3px;
+}
+.ways {
+  display: grid;
+  gap: 22px 28px;
+  margin-top: 14px;
+}
+.ways > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.ways .button {
+  margin-top: 14px;
+}
+
+@media (min-width: 700px) {
+  .bar {
+    padding: 0 24px;
+  }
+  .bento {
+    --gap: 16px;
+    grid-template-areas:
+      "intro intro"
+      "photo story"
+      "window window"
+      "experience experience"
+      "navora arc"
+      "skipper uuns"
+      "connect connect"
+      "find find";
+    padding: 88px 24px 24px;
+  }
+  .tile {
+    scroll-margin-top: 88px;
+  }
+  .tile.glass {
+    padding: 28px;
+  }
+  .bento .lead {
+    font-size: 20px;
+  }
+  .photo {
+    aspect-ratio: auto;
+    max-height: 460px;
+  }
+  .window {
+    min-height: 300px;
+    padding: 14px;
+  }
+  .window .caption {
+    display: block;
+    width: 100%;
+    padding: 9px 16px;
+    border-radius: 18px;
+    font-size: 16px;
+  }
+  .films {
+    display: none;
+  }
+  .roles,
+  .ways {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ways .button {
+    margin-top: auto;
+  }
+  .ways p {
+    margin-bottom: 14px;
+  }
+  .tile.card {
+    padding: 20px;
+  }
+  .card h2 {
+    font-size: 24px;
+  }
+  .connect h2 {
+    font-size: 38px;
+  }
+}
+
+@media (min-width: 1080px) {
+  .bar {
+    padding: 0 40px;
+  }
+  .bento {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas:
+      "intro intro photo story"
+      "navora arc window window"
+      "skipper uuns experience experience"
+      "connect connect connect find";
+    grid-template-rows: minmax(396px, auto);
+    padding-inline: 40px;
+  }
+  .bento h1 {
+    font-size: clamp(48px, 4.4vw, 64px);
+  }
+  .tile.intro {
+    padding: 36px;
+  }
+  .photo {
+    position: relative;
+    max-height: none;
+  }
+  .photo img {
+    position: absolute;
+    inset: 0;
+  }
+  .tile.story {
+    padding: 26px;
+  }
+  .story p {
+    font-size: 16.5px;
+    line-height: 1.42;
+  }
+  .story h2 {
+    font-size: clamp(24px, 1.9vw, 27px);
+  }
+  .window {
+    min-height: 0;
+  }
+  .roles {
+    flex: 1;
+    align-content: space-between;
+  }
+  .find {
+    justify-content: space-between;
+  }
+}
+
+/* A nav button lights up its section and fades the rest. lib/sections.ts sets data-active */
+:root[data-active="about"] .bento [data-section]:not([data-section="about"]),
+:root[data-active="work"] .bento [data-section]:not([data-section="work"]),
+:root[data-active="contact"] .bento [data-section]:not([data-section="contact"]) {
+  opacity: 0.38;
+}
+:root[data-active] .bento [data-section]:is(:hover, :focus-within) {
+  opacity: 1;
+}
+:root[data-active="about"] .bento [data-section="about"],
+:root[data-active="work"] .bento [data-section="work"],
+:root[data-active="contact"] .bento [data-section="contact"] {
+  box-shadow:
+    0 0 0 2px var(--cream),
+    0 0 34px rgba(255, 226, 160, 0.38);
+}
+
+/* Tiles appear as they scroll in and fade as they leave, in browsers that can do this without JavaScript */
+@supports (animation-timeline: view()) {
+  .bento > .tile {
+    animation:
+      appear linear both,
+      leave linear both;
+    animation-timeline: view(), view();
+    animation-range:
+      entry 0% entry 35%,
+      exit 65% exit 100%;
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes leave {
+    to {
+      opacity: 0;
+    }
+  }
 }
 
 /* Pictures of the work: a big screen with a small one over its corner */
@@ -383,9 +552,6 @@ a.row span:last-child {
   gap: 16px;
   width: 100%;
 }
-.study h2 {
-  font-size: clamp(32px, 3.4vw, 46px);
-}
 .steps {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -400,52 +566,6 @@ a.row span:last-child {
 .steps p {
   font-size: 18px;
   line-height: 1.4;
-}
-
-/* Spaces still waiting for Ash's words or pictures */
-.todo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  padding: 14px 18px;
-  border: 2px dashed rgba(255, 255, 255, 0.5);
-  background: var(--card);
-  color: var(--soft);
-  font-size: 18px;
-  line-height: 1.4;
-  text-align: center;
-}
-.todo.text {
-  justify-content: flex-start;
-  text-align: left;
-  margin-top: 12px;
-}
-.todo.square {
-  aspect-ratio: 1;
-  margin-bottom: 12px;
-}
-.todo.photo {
-  aspect-ratio: 4 / 3;
-}
-.todo.face {
-  width: 104px;
-  height: 104px;
-  padding: 8px;
-  border-radius: 50%;
-  font-size: 16px;
-  line-height: 1.2;
-}
-.todo.pill {
-  width: auto;
-  padding: 8px 16px;
-  border-radius: 22px;
-  background: none;
-}
-/* Hides whatever is unfinished. Turn it on or off with showUnfinished in lib/site.ts */
-.launch .todo,
-.launch .unfinished {
-  display: none;
 }
 
 footer {
@@ -469,13 +589,10 @@ footer .links {
 
 @media (max-width: 700px) {
   :root {
-    --picture-position: 72% 50%;
+    --picture-position: 65% 50%;
   }
   .scene {
     padding-bottom: 40px;
-  }
-  .twos {
-    grid-template-columns: 1fr 1fr;
   }
   .steps {
     grid-template-columns: 1fr 1fr;
@@ -493,8 +610,9 @@ footer .links {
     transition: none;
   }
   .button,
-  .card {
+  .tile {
     transition: none;
+    animation: none !important;
   }
 }
 @media print {
