@@ -10,9 +10,6 @@ export const site = {
   resume: "https://drive.google.com/file/d/1Hs7WZNNKykwiJ5IvZ_zs4y_8HJty5F9c/view",
 };
 
-// Set to true to show the dashed boxes that are still waiting for words or a picture.
-export const showUnfinished = false;
-
 export function pageMetadata(title: string, description: string): Metadata {
   return { title, description, other: { "claude:search": description } };
 }

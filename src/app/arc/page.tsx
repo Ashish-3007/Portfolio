@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import Footer from "@/components/Footer";
 import Scene from "@/components/Scene";
 import arc2 from "@/images/arc2.webp";
 import arc5 from "@/images/arc5.webp";
@@ -15,7 +16,7 @@ export const metadata = pageMetadata(
 
 export default function ArcPage() {
   return (
-    <>
+    <div data-parent="work">
       <Scene id="title">
         <div className="glass half stack intro">
           <h1>Sign-up in five steps, and two of them can wait.</h1>
@@ -85,11 +86,13 @@ export default function ArcPage() {
             Step five asks what you’re into. Tap a few, or skip it and choose later. Either way the next screen says
             you’re all set.
           </p>
-          <Link className="link" href="/work">
+          <Link className="link" href="/#work">
             Back to all work
           </Link>
         </div>
       </Scene>
-    </>
+
+      <Footer />
+    </div>
   );
 }
