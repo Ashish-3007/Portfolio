@@ -14,7 +14,8 @@
   --edge:clamp(20px,4.5vw,88px);
   --here:var(--petal);
 }
-*{box-sizing:border-box;margin:0}
+*,::before{box-sizing:border-box}
+*{margin:0}
 html{background:var(--petal)}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{font:400 clamp(1.0625rem,.95rem + .4vw,1.375rem)/1.5 Anek,"Trebuchet MS",sans-serif;color:var(--ink);overflow-x:clip}
@@ -44,8 +45,8 @@ p{max-width:34em;text-wrap:pretty}
 .open{height:230svh}
 .pin{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden}
 .pin canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-.say{position:relative;padding:calc(76px + 2svh) var(--edge) 0;display:grid;grid-template-columns:auto minmax(15em,22em);justify-content:space-between;align-items:end;gap:24px 40px}
-.say p{padding-bottom:.6em}
+.say{position:relative;padding:calc(76px + 2svh) var(--edge) 0;display:grid;grid-template-columns:auto minmax(15em,22em);justify-content:space-between;align-items:start;gap:24px 40px}
+.say p{padding-top:.5em}
 .knob{position:absolute;z-index:3;left:0;top:0;width:84px;height:84px;margin:-42px 0 0 -42px;border:0;border-radius:50%;background:var(--thread);color:#fff;font-weight:700;font-size:1.25rem;line-height:1;padding:.15em 0 0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .knob:active{cursor:grabbing}
 .knob:focus-visible{outline-color:var(--ink);border-radius:50%}
@@ -64,7 +65,7 @@ p{max-width:34em;text-wrap:pretty}
 .navora .top{display:grid;grid-template-columns:1.7fr 1fr;gap:32px 6vw;align-items:end}
 .navora .shots{position:relative;margin-top:clamp(36px,5vw,80px);padding-right:11%}
 .navora .shots img:first-child{width:100%}
-.navora .shots img:last-child{position:absolute;right:0;bottom:-7%;width:21%;border:clamp(4px,.6vw,10px) solid var(--sky);border-radius:clamp(10px,1.8vw,28px);box-sizing:content-box}
+.navora .shots img:last-child{position:absolute;right:0;bottom:-7%;width:21%;border:clamp(4px,.6vw,10px) solid var(--sky);border-radius:clamp(10px,1.8vw,28px);box-sizing:content-box;aspect-ratio:500/895;object-fit:cover;object-position:top}
 
 .arc{--here:var(--night);color:#fbe8c8}
 .arc .walk{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,350px);gap:40px 9vw;align-items:center}
@@ -143,6 +144,7 @@ p{max-width:34em;text-wrap:pretty}
   .navora .shots img:last-child{width:38%;bottom:0;right:4%}
   .facts .past li{grid-template-columns:1fr}
   .who img,.bye>img{max-width:300px}
+  .bye{row-gap:32px}
 }
 @media (max-height:520px){.open{height:auto}.pin{position:relative}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -326,13 +328,13 @@ function fit(c) {
   return [x, w, h];
 }
 // Short pieces, each with a gap in the background colour, so the thread passes over itself.
-function draw(x, pts, bg) {
+function draw(x, pts, bg, bare = 0) {
   const w = thick(), n = 5;
   x.lineJoin = "round";
   const go = (a, b) => { x.beginPath(); x.moveTo(...pts[a]); for (let i = a + 1; i <= b; i++) x.lineTo(...pts[i]); x.stroke(); };
   for (let i = 0; i < pts.length - 1; i += n) {
     const e = Math.min(i + n, pts.length - 1);
-    x.lineCap = "butt"; x.strokeStyle = bg; x.lineWidth = w * 1.9; go(i, e);
+    x.lineCap = "butt"; x.strokeStyle = bg; x.lineWidth = w * 1.9; if (i >= bare) go(i, e);
     x.lineCap = "round"; x.strokeStyle = "#e3241b"; x.lineWidth = w; go(Math.max(0, i - n), e);
   }
 }
@@ -390,7 +392,7 @@ const shapes = {
   sea: h => u => Math.sin(TAU * 7 * u) * h * .13 * Math.sin(Math.PI * u),
   // Five steps. The last two are lower: they can wait.
   steps: h => u => { let s = 0; for (let i = 0; i < 5; i++) { const d = Math.abs(u - (.18 + i * .16)); s -= ease(clamp((.052 - d) / .014)) * h * (i < 3 ? .42 : .17); } return s; },
-  tick: h => u => { const a = .44, b = .485, c = .57; return u < a || u > c + .035 ? 0 : u < b ? (u - a) / (b - a) * h * .26 : u < c ? h * .26 - (u - b) / (c - b) * h * .66 : -h * .4 * (1 - (u - c) / .035); },
+  tick: h => u => { const a = .44, b = .485, c = .57; return u < a ? 0 : u < b ? (u - a) / (b - a) * h * .26 : u < c ? h * .26 - (u - b) / (c - b) * h * .66 : -h * .4; },
   pleats: h => u => Math.sin(TAU * 26 * (u - .3)) * h * .3 * ease(clamp((u - .3) / .06)) * ease(clamp((.7 - u) / .06)),
 };
 function band(c) {
@@ -409,7 +411,7 @@ function tail() {
   const t = 1 - ease(clamp((innerHeight * .8 - r.top) / (innerHeight * .6)));
   const mid = g.top - r.top + g.height / 2, beside = cat.right < g.left;
   const px = beside ? cat.left + cat.width * .8 : -20, py = beside ? cat.top - r.top + cat.height * .455 : mid;
-  draw(x, thread({ x0: px, x1: w + 20, y: u => py + (mid - py) * ease(clamp(u / .25)), rx: w * .1, ry: g.height * .4, t, from: beside ? .2 : .05, to: .97 }), "#f5c2d0");
+  draw(x, thread({ x0: px, x1: w + 20, y: u => py + (mid - py) * ease(clamp(u / .25)), rx: w * .1, ry: g.height * .4, t, from: beside ? .2 : .05, to: .97 }), "#f5c2d0", 130);
 }
 
 /* ---------- Counter ---------- */
