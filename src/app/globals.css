@@ -58,7 +58,7 @@ p{max-width:34em;text-wrap:pretty}
 .navora .top{display:grid;grid-template-columns:1.7fr 1fr;gap:32px 6vw;align-items:end}
 .navora .shots{position:relative;margin-top:clamp(36px,5vw,80px);padding-right:11%}
 .navora .shots img:first-child{width:100%}
-.navora .shots img:last-child{position:absolute;right:0;bottom:-7%;width:21%;border:clamp(4px,.6vw,10px) solid var(--sky);border-radius:clamp(10px,1.8vw,28px);box-sizing:content-box;aspect-ratio:500/895;object-fit:cover;object-position:top}
+.navora .shots img:last-child{position:absolute;right:0;bottom:-12%;width:32%;border:clamp(4px,.6vw,10px) solid var(--sky);border-radius:clamp(10px,1.8vw,28px);box-sizing:content-box}
 
 .arc{--here:var(--night);color:#fbe8c8}
 .arc .walk{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,350px);gap:40px 9vw;align-items:center}
@@ -135,8 +135,8 @@ p{max-width:34em;text-wrap:pretty}
   .navora .top,.arc .walk,.skipper .try,.uuns .cloth,.who,.rules li,.facts,.bye{grid-template-columns:minmax(0,1fr)}
   .rules li{padding:.7em 0}
   .phone{width:min(100%,270px)}
-  .navora .shots{padding-right:0;padding-bottom:34%}
-  .navora .shots img:last-child{width:38%;bottom:0;right:4%}
+  .navora .shots{padding-right:0;padding-bottom:32%}
+  .navora .shots img:last-child{width:62%;bottom:0;right:4%}
   .facts .past li{grid-template-columns:1fr}
   .who img,.bye>img{max-width:300px}
   .bye{row-gap:32px}

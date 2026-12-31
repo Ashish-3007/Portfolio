@@ -8,8 +8,8 @@ import Opening from "@/components/Opening";
 import Quiz from "@/components/Quiz";
 import ashish from "@/images/ashish.webp";
 import kaveri from "@/images/kaveri.webp";
-import navora from "@/images/navora.webp";
-import navoraPhone from "@/images/navora_m.webp";
+import navora from "@/images/navora_home.webp";
+import navoraCard from "@/images/navora_lpg.webp";
 import skipper from "@/images/skipper.webp";
 import uunsCheckout from "@/images/uuns_checkout.webp";
 import cry from "@/images/interests/cry.webp";
@@ -59,14 +59,18 @@ export default function HomePage() {
         <section className="job navora" id="navora" data-left="Navora, then 3 more">
           <Band shape="sea" background="#bfe3f0" />
           <div className="top">
-            <h2>A recruitment site that puts the jobs first.</h2>
+            <h2>
+              Same job title.
+              <br />
+              Three different jobs.
+            </h2>
             <div>
               <p>
-                Navora finds people for work at sea. Whoever lands here is looking for a role, so “Explore roles” is the
-                first button on the page.
+                Navora finds people for work at sea. One Marine Superintendent works with LPG, another with bulk
+                carriers, so each card says which before it says the title.
               </p>
               <p className="meta">
-                <b>Navora</b>, landing page, 2026. Made at work.
+                <b>Navora</b>, homepage design, 2026. Made at work.
               </p>
               <Link className="read" href="/navora">
                 Read the case study
@@ -76,9 +80,9 @@ export default function HomePage() {
           <div className="shots">
             <Image
               src={navora}
-              alt="Navora homepage: “A clearer course for maritime careers” beside a container ship in port"
+              alt="My Navora homepage design: “Shape the Future of Global Maritime” over a container ship seen from above"
             />
-            <Image src={navoraPhone} alt="The same page on a phone" />
+            <Image src={navoraCard} alt="A job card tagged LPG, for a Marine Superintendent in Kochi, India" />
           </div>
         </section>
 
