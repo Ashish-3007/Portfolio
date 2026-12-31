@@ -7,7 +7,7 @@ import "./globals.css";
 
 const jost = localFont({ src: "../fonts/jost.woff2", weight: "100 900", variable: "--font-jost" });
 
-export const viewport: Viewport = { themeColor: "#ffffff" };
+export const viewport: Viewport = { themeColor: "#c5dbb0" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

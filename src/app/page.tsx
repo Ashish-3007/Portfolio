@@ -36,7 +36,7 @@ export default function HomePage() {
           <div className="hero-main">
             <h1 className="name">Ashish Bhogan</h1>
             <div className="tile hero-about">
-              <p className="statement">Making digital things feel human.</p>
+              <p className="statement">Curious Human</p>
               <p>
                 I’m a UI/UX designer in Mumbai. Bring me the tangled part, like a long form, a heavy page or a checkout
                 people leave, and I’ll find the calm way through.
@@ -51,9 +51,6 @@ export default function HomePage() {
               </a>
               <a className="tile press" href={site.mailto}>
                 Email
-              </a>
-              <a className="tile press" href="#connect">
-                Connect
               </a>
             </div>
           </div>
@@ -169,6 +166,17 @@ export default function HomePage() {
               <dd>Website copy, newsletters, video</dd>
             </dl>
           </div>
+          <div className="tile interests">
+            <h3>Interests and inspirations</h3>
+            {/* Pictures of things Ashish does and loves go here */}
+            <ul>
+              <li>Music</li>
+              <li>Dune</li>
+              <li>Star Wars</li>
+              <li>Interstellar</li>
+              <li>Blade Runner 2049</li>
+            </ul>
+          </div>
           <div className="tile experience">
             <h3>Professional experience</h3>
             <ul>
@@ -198,16 +206,6 @@ export default function HomePage() {
                 <p>UI/UX designer</p>
                 <p className="soft">Led the design team on MeloDash and Filmshoppee.</p>
               </li>
-            </ul>
-          </div>
-          <div className="tile interests">
-            <h3>Interests and inspirations</h3>
-            <p>Away from work it’s music and films.</p>
-            <ul>
-              <li>Dune</li>
-              <li>Star Wars</li>
-              <li>Interstellar</li>
-              <li>Blade Runner 2049</li>
             </ul>
           </div>
         </div>

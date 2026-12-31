@@ -1,8 +1,10 @@
 /* Change the look here */
 :root {
-  --paper: #ffffff;
+  --background: #c5dbb0;
+  --paper: #ffffff; /* tiles */
+  --radius: clamp(12px, 1.4vw, 36px); /* corners of tiles */
   --ink: #000000;
-  --soft: #595959;
+  --soft: #505050;
   --line: #000000;
   --empty: #f1f1f1; /* tiles waiting for a picture */
   --edge: clamp(16px, 3.1vw, 96px); /* space at the sides of the screen */
@@ -16,7 +18,7 @@
 /* All text sizes are in rem, so everything grows with the screen */
 html {
   font-size: clamp(16px, 11px + 0.42vw, 30px);
-  background: var(--paper);
+  background: var(--background);
   scroll-behavior: smooth;
   scroll-padding-top: 3.2rem;
 }
@@ -110,7 +112,7 @@ a {
   top: 0;
   z-index: 10;
   padding: 14px var(--edge);
-  background: var(--paper);
+  background: var(--background);
 }
 .bar > div {
   display: flex;
@@ -118,6 +120,8 @@ a {
   justify-content: space-between;
   padding: 0 var(--pad);
   border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
 }
 .bar nav {
   display: flex;
@@ -172,6 +176,8 @@ a {
   min-width: 0;
   padding: var(--pad);
   border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
 }
 .press {
   display: flex;
@@ -193,6 +199,7 @@ a {
   height: 100%;
   padding: 8px;
   border: 1px dashed var(--soft);
+  border-radius: var(--radius);
   background: var(--empty);
   color: var(--soft);
   text-align: center;
@@ -245,16 +252,17 @@ a {
 .photo {
   aspect-ratio: 263 / 174;
   border: 1px solid var(--line);
+  border-radius: var(--radius);
   object-fit: cover;
   object-position: 50% 22%; /* raise the second number to show less space above the head */
 }
 .hero-buttons {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--gap);
 }
 .hero-buttons .press {
-  aspect-ratio: 82 / 56;
+  aspect-ratio: 126 / 56;
   font-size: 1.125rem;
 }
 
@@ -280,7 +288,7 @@ a {
   padding: 0;
   border: 1px solid var(--line);
   border-radius: 50%;
-  background: none;
+  background: var(--paper);
   color: inherit;
   cursor: pointer;
 }
@@ -327,7 +335,10 @@ a {
   display: flex;
   flex-direction: column;
   height: 100%;
+  overflow: hidden;
   border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
   text-decoration: none;
 }
 .card:hover .caption {
@@ -387,10 +398,10 @@ a {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-areas:
-    "who who experience"
-    "philosophy education experience"
-    "philosophy skills experience"
-    "interests interests interests";
+    "who who interests"
+    "philosophy education interests"
+    "philosophy skills interests"
+    "experience experience experience";
   gap: var(--gap);
 }
 .about h3 {
@@ -429,29 +440,39 @@ a {
 }
 .experience {
   grid-area: experience;
-  display: flex;
-  flex-direction: column;
 }
 .experience ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: 1.75rem calc(var(--pad) * 1.5);
+}
+/* White heading on top, black panel filling the rest */
+.interests {
+  grid-area: interests;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+.about .interests h3 {
+  margin: 0;
+  padding: var(--pad);
+  font-size: clamp(1.6rem, 2.5vw, 3.4rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+.interests ul {
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 1.75rem;
-}
-.interests {
-  grid-area: interests;
-}
-.interests ul {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.4rem 2.5rem;
-  margin-top: 1.25rem;
-  font-size: clamp(1.6rem, 3.3vw, 5rem);
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: var(--pad);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: clamp(1.5rem, 2vw, 2.6rem);
   font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 
 /* Connect */
@@ -501,7 +522,9 @@ a {
 .meme {
   position: relative;
   grid-area: 1 / 2 / 3 / 3;
+  overflow: hidden;
   border: 1px solid var(--line);
+  border-radius: var(--radius);
 }
 /* Out of the flow, so the picture fills the tile without stretching the row */
 .meme img {
@@ -611,6 +634,7 @@ footer {
 }
 .pair img {
   border: 1px solid var(--line);
+  border-radius: calc(var(--radius) * 0.6);
 }
 .pair img:first-child {
   width: 92%;
@@ -636,6 +660,10 @@ footer {
 .steps img {
   margin-bottom: 14px;
 }
+.screens img,
+.steps img {
+  border-radius: calc(var(--radius) * 0.6);
+}
 
 @media (max-width: 1000px) {
   .about {
@@ -644,8 +672,8 @@ footer {
       "who who"
       "philosophy education"
       "philosophy skills"
-      "experience experience"
-      "interests interests";
+      "interests interests"
+      "experience experience";
   }
 }
 @media (max-width: 760px) {
@@ -656,13 +684,10 @@ footer {
   }
   .about {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "who" "philosophy" "education" "skills" "experience" "interests";
+    grid-template-areas: "who" "philosophy" "education" "skills" "interests" "experience";
   }
   .philosophy h3 {
     margin-bottom: 1.5rem;
-  }
-  .interests ul {
-    flex-direction: column;
   }
   /* Each project becomes its own slide */
   .page {
