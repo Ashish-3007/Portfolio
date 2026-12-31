@@ -1,242 +1,224 @@
 import Image from "next/image";
-import Link from "next/link";
-import Icon, { type IconName } from "@/components/Icon";
-import ProjectTrack from "@/components/ProjectTrack";
-import Scene from "@/components/Scene";
-import Slideshow from "@/components/Slideshow";
-import Todo from "@/components/Todo";
-import navora from "@/images/navora.webp";
+import ArcWalk from "@/components/ArcWalk";
+import Band from "@/components/Band";
+import Counter from "@/components/Counter";
+import Ending from "@/components/Ending";
+import Opening from "@/components/Opening";
+import Quiz from "@/components/Quiz";
 import ashish from "@/images/ashish.webp";
-import cat from "@/images/cat.webp";
-import arc2 from "@/images/arc2.webp";
-import arc5 from "@/images/arc5.webp";
+import kaveri from "@/images/kaveri.webp";
+import navora from "@/images/navora.webp";
+import navoraPhone from "@/images/navora_m.webp";
 import skipper from "@/images/skipper.webp";
 import uunsCheckout from "@/images/uuns_checkout.webp";
-import kaveri from "@/images/kaveri.webp";
-import { interests } from "@/lib/pictures";
-import { pageMetadata, showUnfinished, site } from "@/lib/site";
+import cry from "@/images/interests/cry.webp";
+import currents from "@/images/interests/currents.webp";
+import dune from "@/images/interests/dune.webp";
+import interstellar from "@/images/interests/interstellar.webp";
+import invitationToHers from "@/images/interests/invitation-to-hers.webp";
+import projectHailMary from "@/images/interests/project-hail-mary.webp";
+import randomAccessMemories from "@/images/interests/random-access-memories.webp";
+import wipedOut from "@/images/interests/wiped-out.webp";
+import { pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata(
   "Ashish Bhogan, UI/UX designer",
-  "Portfolio of Ashish Bhogan, a UI/UX designer in Mumbai who makes digital things feel human. Projects, experience and contact.",
+  "Portfolio of Ashish Bhogan, a UI/UX designer in Mumbai. Bring me the tangled part.",
 );
 
-const socials: { label: string; icon: IconName; href: string }[] = [
-  { label: "Instagram", icon: "instagram", href: site.instagram },
-  { label: "X", icon: "x", href: site.x },
-  { label: "LinkedIn", icon: "linkedin", href: site.linkedin },
-  { label: "GitHub", icon: "github", href: site.github },
-  { label: "Résumé", icon: "resume", href: site.resume },
-  { label: "Email", icon: "email", href: site.mailto },
+// Hung on the thread left to right. The line only fits eight.
+const covers = [
+  { picture: wipedOut, alt: "Wiped Out! by The Neighbourhood", tilt: -4 },
+  { picture: interstellar, alt: "Interstellar", tilt: 3 },
+  { picture: currents, alt: "Currents by Tame Impala", tilt: -2 },
+  { picture: invitationToHers, alt: "Invitation to Her’s", tilt: 5 },
+  { picture: dune, alt: "Dune: Part Three", tilt: -3 },
+  { picture: cry, alt: "Cry by Cigarettes After Sex", tilt: 2 },
+  { picture: projectHailMary, alt: "Project Hail Mary", tilt: -5 },
+  { picture: randomAccessMemories, alt: "Random Access Memories by Daft Punk", tilt: 4 },
 ];
+
+// Where a cover hangs, following the curve of the thread.
+function hang(i: number, tilt: number) {
+  const left = 3.2 + i * 11.95;
+  const u = (left + 5.2) / 100;
+  return { left: `${left.toFixed(2)}%`, top: `${(6 + 76 * u * (1 - u)).toFixed(2)}%`, "--r": `${tilt}deg` };
+}
 
 export default function HomePage() {
   return (
     <>
-      <Scene id="top">
-        <div className="hero">
-          <div className="hero-main">
-            <h1 className="name">Ashish Bhogan</h1>
-            <div className="tile hero-about">
-              <p className="statement">Curious Human</p>
-              <p>
-                I’m a UI/UX designer in Mumbai. Bring me the tangled part, like a long form, a heavy page or a checkout
-                people leave, and I’ll find the calm way through.
-              </p>
-            </div>
-          </div>
-          <div className="hero-side">
-            <Image className="photo" src={ashish} alt="Ashish Bhogan" preload />
-            <div className="hero-buttons">
-              <a className="tile press" href={site.resume}>
-                Résumé
-              </a>
-              <a className="tile press" href={site.mailto}>
-                Email
-              </a>
-            </div>
-          </div>
-        </div>
-      </Scene>
+      <a className="jump" href="#navora">
+        Skip to the projects
+      </a>
+      <Counter />
+      <main>
+        <Opening />
 
-      <Scene id="projects">
-        <ProjectTrack title="Projects">
-          <ul className="page">
-            <li>
-              <Link className="card" href="/work#navora">
-                <div className="shot">
-                  <Image src={navora} alt="Navora homepage" />
-                </div>
-                <div className="caption">
-                  <h3>Navora</h3>
-                  <p>Recruitment site, 2026</p>
-                </div>
-              </Link>
-            </li>
-            <li>
-              <Link className="card" href="/work#skipper">
-                <div className="shot">
-                  <Image src={skipper} alt="Skipper lesson page" />
-                </div>
-                <div className="caption">
-                  <h3>Skipper</h3>
-                  <p>Interactive textbook, 2025</p>
-                </div>
-              </Link>
-            </li>
-            <li>
-              <Link className="card" href="/work#uuns">
-                <div className="shot shot-uuns">
-                  <Image src={kaveri} alt="Model in a blue silk saree named Kaveri" />
-                  <Image src={uunsCheckout} alt="UUNS checkout page" />
-                </div>
-                <div className="caption">
-                  <h3>UUNS</h3>
-                  <p>Online shop, 2024</p>
-                </div>
-              </Link>
-            </li>
-            <li>
-              <Link className="card" href="/arc">
-                <div className="shot shot-arc">
-                  <Image src={arc2} alt="ARC step 1, create account" />
-                  <Image src={arc5} alt="ARC step 4, add a photo or skip" />
-                </div>
-                <div className="caption">
-                  <h3>ARC</h3>
-                  <p>Onboarding flow, 2024</p>
-                </div>
-              </Link>
-            </li>
-          </ul>
-          {showUnfinished && (
-            <ul className="page">
-              <li>
-                <Todo>The Jersey Nest</Todo>
-              </li>
-              <li>
-                <Todo>VelociTunes</Todo>
-              </li>
-              <li>
-                <Todo>Project 7</Todo>
-              </li>
-              <li>
-                <Todo>Project 8</Todo>
-              </li>
-            </ul>
-          )}
-        </ProjectTrack>
-      </Scene>
-
-      <Scene id="about">
-        <h2>About me</h2>
-        <div className="about">
-          <div className="tile who">
-            <h3>Who I am</h3>
-            <p className="statement">My teacher needed a website. That’s how I became a designer.</p>
-            <p>
-              I was studying IT engineering when I took a UI/UX course. My teacher let me design her website, and I felt
-              more confident and more satisfied doing that than anything I’d worked on before.
-            </p>
-          </div>
-          <div className="tile philosophy">
-            <h3>Design philosophy</h3>
-            <ul className="principles">
-              <li>Ask one thing at a time.</li>
-              <li>Say how much is left.</li>
-              <li>Let people skip what can wait.</li>
-            </ul>
-          </div>
-          <div className="tile education">
-            <h3>Education</h3>
+        <section className="job navora" id="navora" data-left="Navora, then 3 more">
+          <Band shape="sea" background="#bfe3f0" />
+          <div className="top">
+            <h2>A recruitment site that puts the jobs first.</h2>
             <div>
               <p>
-                <strong>Thakur College of Engineering</strong>
+                Navora finds people for work at sea. Whoever lands here is looking for a role, so “Explore roles” is the
+                first button on the page.
               </p>
-              <p>B.E., Information Technology</p>
-              <p className="soft">8.99 CGPA</p>
+              <p className="meta">
+                <b>Navora</b>, landing page, 2026. Made at work.
+              </p>
             </div>
           </div>
-          <div className="tile skills">
-            <h3>Skills and tools</h3>
-            <dl>
-              <dt>Design</dt>
-              <dd>Figma, UI/UX, landing pages, onboarding</dd>
-              <dt>Code</dt>
-              <dd>HTML, JavaScript, Python, SQL</dd>
-              <dt>Content</dt>
-              <dd>Website copy, newsletters, video</dd>
-            </dl>
+          <div className="shots">
+            <Image
+              src={navora}
+              alt="Navora homepage: “A clearer course for maritime careers” beside a container ship in port"
+            />
+            <Image src={navoraPhone} alt="The same page on a phone" />
           </div>
-          <div className="tile interests">
-            <h3>Interests and inspirations</h3>
-            <p className="unseen">
-              Music and films, like The Neighbourhood, Cigarettes After Sex, Her’s, Daft Punk, Tame Impala, Dune, Star
-              Wars, Interstellar, Project Hail Mary and Blade Runner 2049.
+        </section>
+
+        <section className="job arc" id="arc" data-left="ARC, then 2 more">
+          <Band shape="steps" background="#2a2b3d" />
+          <ArcWalk>
+            <h2>Sign-up in five steps, and two of them can wait.</h2>
+            <p className="meta">
+              <b>ARC</b>, an app for pop culture fans, 2024. Personal project. Walk through it:
             </p>
-            <Slideshow pictures={interests} name="the pictures of my interests" />
+          </ArcWalk>
+        </section>
+
+        <section className="job skipper" id="skipper" data-left="Skipper, then 1 more">
+          <Band shape="tick" background="#dfe56e" />
+          <h2>The Next button wakes up when you get it right.</h2>
+          <p className="meta">
+            <b>Skipper</b>, an interactive textbook, 2025. Personal project. Go on, take the quiz.
+          </p>
+          <div className="try">
+            <figure>
+              <Image
+                src={skipper}
+                alt="Skipper lesson. What is a cell? A cell is the basic structural and functional unit of all living organisms. Discovered by Robert Hooke in 1665."
+              />
+              <figcaption>The lesson. The answer is in the first paragraph.</figcaption>
+            </figure>
+            <Quiz />
           </div>
-          <div className="tile experience">
-            <h3>Professional experience</h3>
-            <ul>
-              <li>
-                <p className="soft">Now</p>
+        </section>
+
+        <section className="job uuns" id="uuns" data-left="Last project">
+          <Band shape="pleats" background="#f2c583" />
+          <div className="cloth">
+            <Image src={kaveri} alt="Model in a blue silk saree, with the name Kaveri lettered across the picture" />
+            <div>
+              <h2>The first site someone trusted me with.</h2>
+              <p className="meta">
+                <b>UUNS</b>, an online shop, 2024. My teacher needed a website and let me design it.
+              </p>
+              <Image src={uunsCheckout} alt="UUNS checkout, with address on the left and payment on the right" />
+            </div>
+          </div>
+        </section>
+
+        <section className="me" id="about" data-left="Just me left">
+          <div className="wrap">
+            <div className="who">
+              <div>
+                <h2>That website is how I became a designer.</h2>
                 <p>
-                  <strong>Navora</strong>
+                  I was studying IT engineering when I took a UI/UX course. Then my teacher let me design her site, and I
+                  felt more confident and more satisfied doing that than anything I’d worked on before.
                 </p>
-                <p>Growth marketing and AI operations intern</p>
-                <p className="soft">
-                  The website, daily recruitment posts, video and newsletters for a maritime recruiter.
-                </p>
+              </div>
+              <Image src={ashish} alt="Ashish Bhogan" />
+            </div>
+
+            <ul className="rules" aria-label="My three rules">
+              <li>
+                <strong>Ask one thing at a time.</strong>
+                <span>It’s why each project here gets the whole page.</span>
               </li>
               <li>
-                <p className="soft">Feb to Aug 2026</p>
-                <p>
-                  <strong>BOMBAYDC</strong>
-                </p>
-                <p>Content manager</p>
-                <p className="soft">Website content for Godrej, RMZ, Rustomjee, Tata Chemicals and VIP Bags.</p>
+                <strong>Say how much is left.</strong>
+                <span>It’s what the counter at the top is for.</span>
               </li>
               <li>
-                <p className="soft">Dec 2024 to Mar 2025</p>
-                <p>
-                  <strong>CortexDynamics</strong>
-                </p>
-                <p>UI/UX designer</p>
-                <p className="soft">Led the design team on MeloDash and Filmshoppee.</p>
+                <strong>Let people skip what can wait.</strong>
+                <span>It’s the button across from the counter.</span>
               </li>
             </ul>
-          </div>
-        </div>
-      </Scene>
 
-      <Scene id="connect">
-        <h2>Connect</h2>
-        <div className="connect">
-          <div className="tile connect-text">
-            <p className="statement">Bring me the problem.</p>
-            <div>
-              <p>Need a site, an app or a brand? Tell me what’s stuck. A few lines are plenty to start with.</p>
-              <p>
-                Hiring a designer? I work in Figma, and I know enough HTML, JavaScript, Python and SQL to talk to the
-                people who build it.
-              </p>
+            <div className="facts">
+              <div className="past">
+                <h2>Where I’ve worked</h2>
+                <ul>
+                  <li>
+                    <span>Now</span>
+                    <div>
+                      <h3>Navora</h3>
+                      <p>
+                        Growth marketing and AI operations intern. The website, daily recruitment posts, video and
+                        newsletters.
+                      </p>
+                    </div>
+                  </li>
+                  <li>
+                    <span>Feb to Aug 2026</span>
+                    <div>
+                      <h3>BOMBAYDC</h3>
+                      <p>Content manager. Website content for Godrej, RMZ, Rustomjee, Tata Chemicals and VIP Bags.</p>
+                    </div>
+                  </li>
+                  <li>
+                    <span>Dec 2024 to Mar 2025</span>
+                    <div>
+                      <h3>CortexDynamics</h3>
+                      <p>UI/UX designer. Led the design team on MeloDash and Filmshoppee.</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+              <div className="also">
+                <h2>What I bring</h2>
+                <ul>
+                  <li>
+                    <h3>Design</h3>Figma, landing pages, onboarding
+                  </li>
+                  <li>
+                    <h3>Code</h3>HTML, JavaScript, Python, SQL. Enough to talk to the people who build it.
+                  </li>
+                  <li>
+                    <h3>Content</h3>Website copy, newsletters, video
+                  </li>
+                  <li>
+                    <h3>Degree</h3>B.E. in Information Technology, Thakur College of Engineering, 8.99 CGPA
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
-          <ul className="socials">
-            {socials.map(({ label, icon, href }) => (
-              <li key={label}>
-                <a className="tile press" href={href} aria-label={label} title={label}>
-                  <Icon name={icon} />
-                </a>
-              </li>
-            ))}
-          </ul>
-          <div className="meme">
-            <Image src={cat} alt="Black cat standing up and holding out a paw for a handshake" />
+
+          <div className="line" tabIndex={0} role="group" aria-label="Music and films I love. Scrolls sideways.">
+            <div className="hang">
+              <svg aria-hidden="true" viewBox="0 0 1000 100" preserveAspectRatio="none">
+                <path
+                  d="M-5 6 Q500 44 1005 6"
+                  fill="none"
+                  stroke="#e3241b"
+                  strokeWidth="9"
+                  vectorEffect="non-scaling-stroke"
+                />
+              </svg>
+              {covers.map(({ picture, alt, tilt }, i) => (
+                <Image key={alt} src={picture} alt={alt} style={hang(i, tilt)} />
+              ))}
+            </div>
           </div>
-        </div>
-      </Scene>
+          <p className="wrap">Music and films I love, hung out to dry.</p>
+        </section>
+
+        <Ending />
+      </main>
     </>
   );
 }
