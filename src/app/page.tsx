@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import Icon, { type IconName } from "@/components/Icon";
 import ProjectTrack from "@/components/ProjectTrack";
 import Scene from "@/components/Scene";
 import Todo from "@/components/Todo";
@@ -18,13 +19,13 @@ export const metadata = pageMetadata(
   "Portfolio of Ashish Bhogan, a UI/UX designer in Mumbai who makes digital things feel human. Projects, experience and contact.",
 );
 
-const socials = [
-  { label: "Instagram", href: site.instagram },
-  { label: "X", href: site.x },
-  { label: "LinkedIn", href: site.linkedin },
-  { label: "GitHub", href: site.github },
-  { label: "Résumé", href: site.resume },
-  { label: "Email", href: site.mailto },
+const socials: { label: string; icon: IconName; href: string }[] = [
+  { label: "Instagram", icon: "instagram", href: site.instagram },
+  { label: "X", icon: "x", href: site.x },
+  { label: "LinkedIn", icon: "linkedin", href: site.linkedin },
+  { label: "GitHub", icon: "github", href: site.github },
+  { label: "Résumé", icon: "resume", href: site.resume },
+  { label: "Email", icon: "email", href: site.mailto },
 ];
 
 export default function HomePage() {
@@ -226,10 +227,10 @@ export default function HomePage() {
             </div>
           </div>
           <ul className="socials">
-            {socials.map(({ label, href }) => (
+            {socials.map(({ label, icon, href }) => (
               <li key={label}>
-                <a className="tile press" href={href}>
-                  {label}
+                <a className="tile press" href={href} aria-label={label} title={label}>
+                  <Icon name={icon} />
                 </a>
               </li>
             ))}

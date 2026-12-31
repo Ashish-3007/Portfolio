@@ -488,6 +488,15 @@ a {
 }
 .socials .press {
   height: 100%;
+  background: var(--ink);
+  color: var(--paper);
+}
+.socials .press:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+.icon {
+  width: 38%;
 }
 .meme {
   position: relative;
@@ -540,13 +549,33 @@ footer {
 .footer-side {
   padding: var(--edge);
 }
-.footer-side .todo {
-  height: auto;
+.random {
+  position: relative;
+  display: block;
+  width: 100%;
   aspect-ratio: 1;
+  padding: 0;
+  overflow: hidden;
   border: 0;
   border-radius: clamp(12px, 1.7vw, 40px);
   background: var(--ink);
-  color: var(--paper);
+  cursor: pointer;
+}
+/* The new picture fades in over the last one, which stays solid underneath */
+.random img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+.random .last {
+  opacity: 1;
+}
+.random .now {
+  z-index: 1;
+  opacity: 1;
+  transition: opacity 0.8s ease;
 }
 
 /* Work and case study pages */
@@ -617,11 +646,6 @@ footer {
       "philosophy skills"
       "experience experience"
       "interests interests";
-  }
-}
-@media (min-width: 761px) and (max-width: 1000px) {
-  .socials {
-    font-size: 0.9rem;
   }
 }
 @media (max-width: 760px) {

@@ -1,4 +1,4 @@
-import Todo from "@/components/Todo";
+import RandomImages from "@/components/RandomImages";
 import { site } from "@/lib/site";
 
 export default function Footer() {
@@ -12,7 +12,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="footer-side">
-        <Todo>My random images</Todo>
+        <RandomImages />
       </div>
     </footer>
   );

@@ -21,6 +21,7 @@ Then open http://localhost:3000.
 - `src/app/work/` and `src/app/arc/`: project summaries and the ARC case study.
 - `src/app/globals.css`: the look. Colours and spacing are at the top.
 - `src/components/`: the nav bar, the footer, sections that fade in, waiting tiles, and the pages of projects with arrows.
+- `src/images/random/`: the pictures in the footer. Add or remove them in `src/components/RandomImages.tsx`.
 - `src/lib/site.ts`: email, résumé and profile links, used by every page.
 
 ## Still to fill in
