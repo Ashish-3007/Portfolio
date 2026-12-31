@@ -11,7 +11,7 @@ import skipper from "@/images/skipper.webp";
 import skipperQuiz from "@/images/skipper_quiz.webp";
 import uunsCheckout from "@/images/uuns_checkout.webp";
 import kaveri from "@/images/kaveri.webp";
-import { pageMetadata } from "@/lib/site";
+import { pageMetadata, showUnfinished } from "@/lib/site";
 
 export const metadata = pageMetadata(
   "Work by Ashish Bhogan",
@@ -22,14 +22,14 @@ export default function WorkPage() {
   return (
     <>
       <Scene id="title">
-        <div className="glass half stack">
+        <div className="stack intro">
           <h1>Work</h1>
           <p className="lead">Four projects in depth.</p>
         </div>
       </Scene>
 
       <Scene id="navora">
-        <article className="glass split study">
+        <article className="split study">
           <Pair small="24%">
             <Image src={navora} alt="Navora homepage on desktop" />
             <Image src={navoraM} alt="Navora homepage on a phone" />
@@ -38,13 +38,13 @@ export default function WorkPage() {
             <h2>Navora</h2>
             <p className="soft">Landing page, office work, 2026</p>
             <p className="lead">A recruitment site that puts the jobs first.</p>
-            <p className="todo pill">Case study link, page comes later</p>
+            {showUnfinished && <p className="todo pill">Case study link, page comes later</p>}
           </div>
         </article>
       </Scene>
 
       <Scene id="arc">
-        <article className="glass split study">
+        <article className="split study">
           <div className="screens">
             <Image src={arc2} alt="ARC step 1, create account" />
             <Image src={arc4} alt="ARC step 3, a few details" />
@@ -62,7 +62,7 @@ export default function WorkPage() {
       </Scene>
 
       <Scene id="skipper">
-        <article className="glass split study">
+        <article className="split study">
           <Pair small="44%">
             <Image src={skipper} alt="Skipper lesson page on desktop" />
             <Image src={skipperQuiz} alt="Skipper quiz card" />
@@ -71,13 +71,13 @@ export default function WorkPage() {
             <h2>Skipper</h2>
             <p className="soft">Interactive textbook, personal project, 2025</p>
             <p className="lead">The Next button wakes up when you get the quiz right.</p>
-            <p className="todo pill">Case study link, page comes later</p>
+            {showUnfinished && <p className="todo pill">Case study link, page comes later</p>}
           </div>
         </article>
       </Scene>
 
       <Scene id="uuns">
-        <article className="glass split study">
+        <article className="split study">
           <Pair small="30%">
             <Image src={uunsCheckout} alt="UUNS checkout page" />
             <Image src={kaveri} alt="Model in a blue silk saree named Kaveri" />
@@ -86,29 +86,9 @@ export default function WorkPage() {
             <h2>UUNS</h2>
             <p className="soft">Online shop, for my teacher, 2024</p>
             <p className="lead">The first site someone trusted me with.</p>
-            <p className="todo pill">Case study link, page comes later</p>
+            {showUnfinished && <p className="todo pill">Case study link, page comes later</p>}
           </div>
         </article>
-      </Scene>
-
-      <Scene id="more" unfinished>
-        <div className="glass">
-          <h2>More projects</h2>
-          <div className="columns twos">
-            <div>
-              <p className="todo square">Brand work, if you want it here</p>
-              <h3>The Jersey Nest</h3>
-            </div>
-            <div>
-              <p className="todo square">Music app, if you want it here</p>
-              <h3>VelociTunes</h3>
-            </div>
-            <div>
-              <p className="todo square">Space for a new project</p>
-              <h3>Your next one</h3>
-            </div>
-          </div>
-        </div>
       </Scene>
     </>
   );

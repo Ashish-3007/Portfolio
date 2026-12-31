@@ -1,28 +1,16 @@
-"use client";
-
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-
-const pages = [
-  { href: "/about", label: "About", paths: ["/about"] },
-  { href: "/work", label: "Work", paths: ["/work", "/arc"] },
-  { href: "/contact", label: "Contact", paths: ["/contact"] },
-];
 
 export default function Header() {
-  const path = usePathname();
   return (
     <header className="bar">
-      <div className="glass">
-        <Link className="name" href="/" aria-current={path === "/" ? "page" : undefined}>
-          Ashish Bhogan
+      <div>
+        <Link href="/#top" aria-label="Me, back to the start">
+          ME
         </Link>
         <nav aria-label="Main">
-          {pages.map(({ href, label, paths }) => (
-            <Link key={href} href={href} aria-current={paths.includes(path) ? "page" : undefined}>
-              {label}
-            </Link>
-          ))}
+          <Link href="/#projects">Projects</Link>
+          <Link href="/#about">About</Link>
+          <Link href="/#connect">Connect</Link>
         </nav>
       </div>
     </header>

@@ -1,24 +1,18 @@
+import Todo from "@/components/Todo";
 import { site } from "@/lib/site";
 
 export default function Footer() {
   return (
     <footer>
-      <div>
-        <div>
+      <div className="footer-main">
+        <p className="footer-line">Thanks for looking around.</p>
+        <div className="footer-row">
           <p>Ashish Bhogan, Mumbai</p>
-          <p className="soft">Away from work it’s music and films: Dune, Star Wars, Interstellar, Blade Runner 2049.</p>
+          <a href={site.mailto}>{site.email}</a>
         </div>
-        <div className="links">
-          <a className="link" href={site.mailto}>
-            {site.email}
-          </a>
-          <a className="link" href={site.linkedin}>
-            LinkedIn
-          </a>
-          <a className="link" href={site.github}>
-            GitHub
-          </a>
-        </div>
+      </div>
+      <div className="footer-side">
+        <Todo>My random images</Todo>
       </div>
     </footer>
   );

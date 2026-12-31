@@ -20,9 +20,9 @@ function Arrow({ d }: { d: string }) {
   );
 }
 
-// The sideways row of projects, with its heading and arrows.
+// Projects in pages of four, with a heading and arrows. On phones each project is its own slide.
 export default function ProjectTrack({ title, children }: { title: string; children: ReactNode }) {
-  const ref = useRef<HTMLUListElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
 
@@ -38,34 +38,31 @@ export default function ProjectTrack({ title, children }: { title: string; child
     return () => window.removeEventListener("resize", update);
   }, []);
 
-  const go = (direction: "previous" | "next") => {
+  // Moves about one screenful; scroll snapping lines it up with the next page or slide.
+  const go = (direction: 1 | -1) => {
     const track = ref.current!;
-    const stops = Array.from(track.children, (card) => (card as HTMLElement).offsetLeft);
-    const left =
-      direction === "next"
-        ? stops.find((x) => x > track.scrollLeft + 4)
-        : stops.filter((x) => x < track.scrollLeft - 4).pop();
-    if (left === undefined) return;
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    track.scrollTo({ left, behavior: calm ? "auto" : "smooth" });
+    track.scrollBy({ left: direction * track.clientWidth, behavior: calm ? "auto" : "smooth" });
   };
 
   return (
     <>
       <div className="projects-head">
         <h2>{title}</h2>
-        <div className="arrows">
-          <button type="button" aria-label="Previous project" disabled={atStart} onClick={() => go("previous")}>
-            <Arrow d="M12 4 L6 10 L12 16" />
-          </button>
-          <button type="button" aria-label="Next project" disabled={atEnd} onClick={() => go("next")}>
-            <Arrow d="M8 4 L14 10 L8 16" />
-          </button>
-        </div>
+        {!(atStart && atEnd) && (
+          <div className="arrows">
+            <button type="button" aria-label="Previous projects" disabled={atStart} onClick={() => go(-1)}>
+              <Arrow d="M12 4 L6 10 L12 16" />
+            </button>
+            <button type="button" aria-label="Next projects" disabled={atEnd} onClick={() => go(1)}>
+              <Arrow d="M8 4 L14 10 L8 16" />
+            </button>
+          </div>
+        )}
       </div>
-      <ul className="track" ref={ref} onScroll={update} tabIndex={0} aria-label="Projects, scroll sideways">
+      <div className="track" ref={ref} onScroll={update} tabIndex={0} role="region" aria-label="Projects, scroll sideways">
         {children}
-      </ul>
+      </div>
     </>
   );
 }

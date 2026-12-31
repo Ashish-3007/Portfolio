@@ -17,7 +17,7 @@ export default function ArcPage() {
   return (
     <>
       <Scene id="title">
-        <div className="glass half stack intro">
+        <div className="stack intro">
           <h1>Sign-up in five steps, and two of them can wait.</h1>
           <p className="soft">ARC. Onboarding flow, personal project, February 2024</p>
           <p className="lead">
@@ -28,7 +28,7 @@ export default function ArcPage() {
       </Scene>
 
       <Scene id="problem">
-        <div className="glass split">
+        <div className="split">
           <div className="stack intro">
             <h2>One long form, cut into small questions.</h2>
             <p>
@@ -49,7 +49,7 @@ export default function ArcPage() {
       </Scene>
 
       <Scene id="steps">
-        <div className="glass">
+        <div>
           <h2>The first three are needed. The last two have a Skip.</h2>
           <div className="steps">
             <figure>

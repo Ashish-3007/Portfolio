@@ -1,150 +1,242 @@
 import Image from "next/image";
 import Link from "next/link";
-import Pair from "@/components/Pair";
 import ProjectTrack from "@/components/ProjectTrack";
 import Scene from "@/components/Scene";
+import Todo from "@/components/Todo";
 import navora from "@/images/navora.webp";
-import navoraM from "@/images/navora_m.webp";
 import arc2 from "@/images/arc2.webp";
-import arc4 from "@/images/arc4.webp";
 import arc5 from "@/images/arc5.webp";
 import skipper from "@/images/skipper.webp";
-import skipperQuiz from "@/images/skipper_quiz.webp";
 import uunsCheckout from "@/images/uuns_checkout.webp";
 import kaveri from "@/images/kaveri.webp";
-import { pageMetadata, site } from "@/lib/site";
+import { pageMetadata, showUnfinished, site } from "@/lib/site";
 
 export const metadata = pageMetadata(
   "Ashish Bhogan, UI/UX designer",
   "Portfolio of Ashish Bhogan, a UI/UX designer in Mumbai who makes digital things feel human. Projects, experience and contact.",
 );
 
+const socials = [
+  { label: "Instagram", href: site.instagram },
+  { label: "X", href: site.x },
+  { label: "LinkedIn", href: site.linkedin },
+  { label: "GitHub", href: site.github },
+  { label: "Résumé", href: site.resume },
+  { label: "Email", href: site.mailto },
+].filter(({ href }) => href || showUnfinished);
+
 export default function HomePage() {
   return (
     <>
-      <Scene id="intro">
-        <div className="glass half stack intro">
-          <p className="todo face">Your photo</p>
-          <h1>Making digital things feel human.</h1>
-          <p className="lead">
-            I’m Ashish Bhogan, a UI/UX designer in Mumbai. Bring me the tangled part, like a long form, a heavy page or
-            a checkout people leave, and I’ll find the calm way through.
-          </p>
-          <p className="todo text" style={{ margin: 0 }}>
-            A personal line in your own words.
-          </p>
-          <div className="actions">
-            <a className="button" href="#projects">
-              See my projects
-            </a>
-            <a className="link" href={site.mailto}>
-              Email me
-            </a>
+      <Scene id="top">
+        <div className="hero">
+          <div className="hero-main">
+            <h1 className="name">Ashish Bhogan</h1>
+            <div className="tile hero-about">
+              <p className="statement">Making digital things feel human.</p>
+              <p>
+                I’m a UI/UX designer in Mumbai. Bring me the tangled part, like a long form, a heavy page or a checkout
+                people leave, and I’ll find the calm way through.
+              </p>
+            </div>
           </div>
-        </div>
-      </Scene>
-
-      <Scene id="experience">
-        <div className="glass">
-          <h2>Experience</h2>
-          <ul className="columns roles">
-            <li>
-              <h3>Navora</h3>
-              <p>Growth marketing and AI operations intern</p>
-              <p className="soft">Now</p>
-            </li>
-            <li>
-              <h3>BOMBAYDC</h3>
-              <p>Content manager</p>
-              <p className="soft">Feb to Aug 2026</p>
-            </li>
-            <li>
-              <h3>CortexDynamics</h3>
-              <p>UI/UX designer</p>
-              <p className="soft">Dec 2024 to Mar 2025</p>
-            </li>
-            <li>
-              <h3>Thakur College of Engineering</h3>
-              <p>B.E., Information Technology</p>
-              <p className="soft">8.99 CGPA</p>
-            </li>
-          </ul>
+          <div className="hero-side">
+            <Todo className="photo">Your photo</Todo>
+            <div className="hero-buttons">
+              <a className="tile press" href={site.resume}>
+                Résumé
+              </a>
+              <a className="tile press" href={site.mailto}>
+                Email
+              </a>
+              <a className="tile press" href="#connect">
+                Connect
+              </a>
+            </div>
+          </div>
         </div>
       </Scene>
 
       <Scene id="projects">
-        <div className="glass">
-          <ProjectTrack title="Four projects">
+        <ProjectTrack title="Projects">
+          <ul className="page">
             <li>
               <Link className="card" href="/work#navora">
-                <div>
-                  <Pair small="24%">
-                    <Image src={navora} alt="Navora homepage on desktop" />
-                    <Image src={navoraM} alt="Navora homepage on a phone" />
-                  </Pair>
+                <div className="shot">
+                  <Image src={navora} alt="Navora homepage" />
                 </div>
-                <h3>Navora</h3>
-              </Link>
-            </li>
-            <li>
-              <Link className="card" href="/arc">
-                <div>
-                  <div className="screens">
-                    <Image src={arc2} alt="ARC step 1, create account" />
-                    <Image src={arc4} alt="ARC step 3, a few details" />
-                    <Image src={arc5} alt="ARC step 4, add a photo or skip" />
-                  </div>
+                <div className="caption">
+                  <h3>Navora</h3>
+                  <p>Recruitment site, 2026</p>
                 </div>
-                <h3>ARC</h3>
               </Link>
             </li>
             <li>
               <Link className="card" href="/work#skipper">
-                <div>
-                  <Pair small="44%">
-                    <Image src={skipper} alt="Skipper lesson page on desktop" />
-                    <Image src={skipperQuiz} alt="Skipper quiz card" />
-                  </Pair>
+                <div className="shot">
+                  <Image src={skipper} alt="Skipper lesson page" />
                 </div>
-                <h3>Skipper</h3>
+                <div className="caption">
+                  <h3>Skipper</h3>
+                  <p>Interactive textbook, 2025</p>
+                </div>
               </Link>
             </li>
             <li>
               <Link className="card" href="/work#uuns">
-                <div>
-                  <Pair small="30%">
-                    <Image src={uunsCheckout} alt="UUNS checkout page" />
-                    <Image src={kaveri} alt="Model in a blue silk saree named Kaveri" />
-                  </Pair>
+                <div className="shot shot-uuns">
+                  <Image src={kaveri} alt="Model in a blue silk saree named Kaveri" />
+                  <Image src={uunsCheckout} alt="UUNS checkout page" />
                 </div>
-                <h3>UUNS</h3>
+                <div className="caption">
+                  <h3>UUNS</h3>
+                  <p>Online shop, 2024</p>
+                </div>
               </Link>
             </li>
-          </ProjectTrack>
+            <li>
+              <Link className="card" href="/arc">
+                <div className="shot shot-arc">
+                  <Image src={arc2} alt="ARC step 1, create account" />
+                  <Image src={arc5} alt="ARC step 4, add a photo or skip" />
+                </div>
+                <div className="caption">
+                  <h3>ARC</h3>
+                  <p>Onboarding flow, 2024</p>
+                </div>
+              </Link>
+            </li>
+          </ul>
+          {showUnfinished && (
+            <ul className="page">
+              <li>
+                <Todo>The Jersey Nest</Todo>
+              </li>
+              <li>
+                <Todo>VelociTunes</Todo>
+              </li>
+              <li>
+                <Todo>Project 7</Todo>
+              </li>
+              <li>
+                <Todo>Project 8</Todo>
+              </li>
+            </ul>
+          )}
+        </ProjectTrack>
+      </Scene>
+
+      <Scene id="about">
+        <h2>About me</h2>
+        <div className="about">
+          <div className="tile who">
+            <h3>Who I am</h3>
+            <p className="statement">My teacher needed a website. That’s how I became a designer.</p>
+            <p>
+              I was studying IT engineering when I took a UI/UX course. My teacher let me design her website, and I felt
+              more confident and more satisfied doing that than anything I’d worked on before.
+            </p>
+          </div>
+          <div className="tile philosophy">
+            <h3>Design philosophy</h3>
+            <ul className="principles">
+              <li>Ask one thing at a time.</li>
+              <li>Say how much is left.</li>
+              <li>Let people skip what can wait.</li>
+            </ul>
+          </div>
+          <div className="tile education">
+            <h3>Education</h3>
+            <div>
+              <p>
+                <strong>Thakur College of Engineering</strong>
+              </p>
+              <p>B.E., Information Technology</p>
+              <p className="soft">8.99 CGPA</p>
+            </div>
+          </div>
+          <div className="tile skills">
+            <h3>Skills and tools</h3>
+            <dl>
+              <dt>Design</dt>
+              <dd>Figma, UI/UX, landing pages, onboarding</dd>
+              <dt>Code</dt>
+              <dd>HTML, JavaScript, Python, SQL</dd>
+              <dt>Content</dt>
+              <dd>Website copy, newsletters, video</dd>
+            </dl>
+          </div>
+          <div className="tile experience">
+            <h3>Professional experience</h3>
+            <ul>
+              <li>
+                <p className="soft">Now</p>
+                <p>
+                  <strong>Navora</strong>
+                </p>
+                <p>Growth marketing and AI operations intern</p>
+                <p className="soft">
+                  The website, daily recruitment posts, video and newsletters for a maritime recruiter.
+                </p>
+              </li>
+              <li>
+                <p className="soft">Feb to Aug 2026</p>
+                <p>
+                  <strong>BOMBAYDC</strong>
+                </p>
+                <p>Content manager</p>
+                <p className="soft">Website content for Godrej, RMZ, Rustomjee, Tata Chemicals and VIP Bags.</p>
+              </li>
+              <li>
+                <p className="soft">Dec 2024 to Mar 2025</p>
+                <p>
+                  <strong>CortexDynamics</strong>
+                </p>
+                <p>UI/UX designer</p>
+                <p className="soft">Led the design team on MeloDash and Filmshoppee.</p>
+              </li>
+            </ul>
+          </div>
+          <div className="tile interests">
+            <h3>Interests and inspirations</h3>
+            <p>Away from work it’s music and films.</p>
+            <ul>
+              <li>Dune</li>
+              <li>Star Wars</li>
+              <li>Interstellar</li>
+              <li>Blade Runner 2049</li>
+            </ul>
+          </div>
         </div>
       </Scene>
 
       <Scene id="connect">
-        <div className="glass">
-          <h2>Bring me the problem.</h2>
-          <div className="halves">
-            <div className="stack">
-              <h3>Hiring a designer?</h3>
+        <h2>Connect</h2>
+        <div className="connect">
+          <div className="tile connect-text">
+            <p className="statement">Bring me the problem.</p>
+            <div>
+              <p>Need a site, an app or a brand? Tell me what’s stuck. A few lines are plenty to start with.</p>
               <p>
-                I work in Figma, and I know enough HTML, JavaScript, Python and SQL to talk to the people who build it.
+                Hiring a designer? I work in Figma, and I know enough HTML, JavaScript, Python and SQL to talk to the
+                people who build it.
               </p>
-              <a className="button" href={site.resume}>
-                Open my résumé
-              </a>
-            </div>
-            <div className="stack">
-              <h3>Need a site, an app or a brand?</h3>
-              <p>Tell me what’s stuck. A few lines are plenty to start with.</p>
-              <a className="button" href={site.mailto}>
-                Email me
-              </a>
             </div>
           </div>
+          <ul className="socials">
+            {socials.map(({ label, href }) => (
+              <li key={label}>
+                {href ? (
+                  <a className="tile press" href={href}>
+                    {label}
+                  </a>
+                ) : (
+                  <Todo>{label}</Todo>
+                )}
+              </li>
+            ))}
+          </ul>
+          <Todo className="meme">Cat meme</Todo>
         </div>
       </Scene>
     </>

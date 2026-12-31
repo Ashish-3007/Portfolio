@@ -17,13 +17,15 @@ Then open http://localhost:3000.
 
 ## Where things are
 
-- `src/app/`: one folder per page (`about`, `work`, `contact`, `arc`). The home page is `src/app/page.tsx`.
-- `src/app/globals.css`: the look. Colours, glass and the background picture are at the top.
-- `src/components/`: the nav bar, the footer, sections that appear on scroll, and the sideways row of projects.
+- `src/app/page.tsx`: the main page, with the intro, Projects, About me and Connect.
+- `src/app/work/` and `src/app/arc/`: project summaries and the ARC case study.
+- `src/app/globals.css`: the look. Colours and spacing are at the top.
+- `src/components/`: the nav bar, the footer, sections that fade in, waiting tiles, and the pages of projects with arrows.
 - `src/lib/site.ts`: email, résumé and profile links, used by every page.
-- `src/images/meadow.webp`: the background picture. Replace it with a wider one (2560 px or more) under the same name.
 
 ## Still to fill in
 
-Search `src/app` for `className="todo` to find every dashed box waiting for words or a picture.
-They are hidden for now. To show them, set `showUnfinished` to `true` in `src/lib/site.ts`.
+Search `src` for `<Todo` and `className="todo` to find every tile waiting for a picture or a link.
+Instagram and X addresses go in `src/lib/site.ts`.
+
+Before launch, set `showUnfinished` to `false` in `src/lib/site.ts`. Links and projects that don't exist yet disappear, and empty picture tiles lose their labels.
