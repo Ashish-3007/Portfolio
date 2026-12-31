@@ -1,0 +1,231 @@
+/* The Navora case study. Pale paper, thin black boxes, and Navora's own navy and gold. */
+.page {
+  --paper: #f0f8ff;
+  --ink: #050b12;
+  --navy: #071427;
+  --gold: #c79a2a;
+  --quiet: #45525f;
+  --gap: clamp(72px, 10vw, 136px);
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(112px, 12vw, 160px) var(--edge) clamp(56px, 7vw, 96px);
+  color: var(--ink);
+  font-family: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+}
+
+/* While this page is open, the shared nav bar and background match it */
+body:has(.page) {
+  background: #f0f8ff;
+}
+body:has(.page) :global(.backdrop) {
+  display: none;
+}
+body:has(.page) :global(.bar .glass) {
+  border: 1px solid #050b12;
+  border-radius: 0;
+  background: #f0f8ff;
+  color: #050b12;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+body:has(.page) :global(.bar a:hover),
+body:has(.page) :global(.bar a[aria-current]) {
+  border-color: #050b12;
+}
+body:has(.page) :global(.bar :focus-visible),
+.page :focus-visible {
+  outline-color: #050b12;
+}
+body:has(.page) :global(footer) {
+  background: #000;
+}
+
+.page h1 {
+  font-size: clamp(44px, 7.2vw, 102px);
+  font-weight: 650;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+}
+.page h2 {
+  max-width: 16ch;
+  font-size: clamp(32px, 4vw, 54px);
+  font-weight: 650;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+.page p {
+  max-width: 60ch;
+}
+.page p + p {
+  margin-top: 1em;
+}
+.page .lead {
+  max-width: 52ch;
+  font-size: clamp(20px, 1.8vw, 24px);
+  line-height: 1.4;
+}
+.page figcaption {
+  margin-top: 12px;
+  color: var(--quiet);
+  font-size: 16px;
+}
+.page figure > img,
+.screen {
+  border: 1px solid var(--ink);
+}
+
+.opening span {
+  display: block;
+}
+.page .lead {
+  margin-top: 28px;
+}
+
+/* The three cards */
+.cards {
+  position: relative;
+  margin-top: clamp(64px, 7vw, 96px);
+}
+.cards > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 28px);
+  padding: clamp(28px, 5vw, 72px) clamp(18px, 4vw, 56px);
+  background: var(--navy);
+}
+.cards img {
+  border-radius: 12px;
+}
+.page .bubble {
+  position: absolute;
+  right: clamp(20px, 6vw, 88px);
+  top: 0;
+  z-index: 1;
+  padding: 12px 20px;
+  border: 1px solid var(--ink);
+  border-radius: 24px;
+  background: #fff;
+  font-weight: 600;
+  transform: translateY(-62%);
+}
+.bubble::after {
+  content: "";
+  position: absolute;
+  left: 32px;
+  bottom: -9px;
+  width: 16px;
+  height: 16px;
+  border: solid var(--ink);
+  border-width: 0 1px 1px 0;
+  background: #fff;
+  transform: rotate(45deg);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 2fr 2fr 1fr;
+  margin: clamp(32px, 4vw, 56px) 0 0;
+  border: 1px solid var(--ink);
+}
+.facts > div {
+  padding: 18px 22px 22px;
+}
+.facts > div + div {
+  border-left: 1px solid var(--ink);
+}
+.facts dt {
+  color: var(--quiet);
+  font-size: 16px;
+}
+.facts dd {
+  margin: 4px 0 0;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 36px clamp(32px, 5vw, 80px);
+  align-items: start;
+  margin-top: var(--gap);
+}
+.split h2 {
+  margin-bottom: 24px;
+}
+.decision {
+  margin-top: var(--gap);
+}
+.heading,
+.back {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px clamp(32px, 5vw, 80px);
+}
+.decision figure {
+  margin-top: clamp(32px, 4vw, 56px);
+}
+.screen {
+  padding: clamp(8px, 2vw, 28px);
+  background: #fff;
+}
+.screen video {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 8px;
+}
+
+.back {
+  margin-top: var(--gap);
+  padding: clamp(28px, 5vw, 72px);
+  background: var(--gold);
+}
+
+.next {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 18px;
+  margin-top: 18px;
+}
+.next a {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 150px;
+  padding: 20px 22px;
+  border: 1px solid var(--ink);
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.next a:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.next strong {
+  font-size: clamp(28px, 3.4vw, 46px);
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+@media (max-width: 760px) {
+  .cards > div,
+  .facts,
+  .split,
+  .heading,
+  .back {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .facts > div + div {
+    border-top: 1px solid var(--ink);
+    border-left: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .next a {
+    transition: none;
+  }
+}

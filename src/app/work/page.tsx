@@ -2,8 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import Pair from "@/components/Pair";
 import Scene from "@/components/Scene";
-import navora from "@/images/navora.webp";
-import navoraM from "@/images/navora_m.webp";
+import navora from "@/images/navora_home.webp";
+import navoraCard from "@/images/navora_lpg.webp";
 import arc2 from "@/images/arc2.webp";
 import arc4 from "@/images/arc4.webp";
 import arc5 from "@/images/arc5.webp";
@@ -30,15 +30,17 @@ export default function WorkPage() {
 
       <Scene id="navora">
         <article className="glass split study">
-          <Pair small="24%">
-            <Image src={navora} alt="Navora homepage on desktop" />
-            <Image src={navoraM} alt="Navora homepage on a phone" />
+          <Pair small="44%">
+            <Image src={navora} alt="Navora homepage design" />
+            <Image src={navoraCard} alt="Navora job card for a Marine Superintendent, tagged LPG" />
           </Pair>
           <div className="stack">
             <h2>Navora</h2>
-            <p className="soft">Landing page, office work, 2026</p>
-            <p className="lead">A recruitment site that puts the jobs first.</p>
-            <p className="todo pill">Case study link, page comes later</p>
+            <p className="soft">Homepage redesign, office work, 2026</p>
+            <p className="lead">Same job title. Three different jobs.</p>
+            <Link className="link" href="/navora">
+              Read the Navora case study
+            </Link>
           </div>
         </article>
       </Scene>

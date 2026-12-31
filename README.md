@@ -17,7 +17,7 @@ Then open http://localhost:3000.
 
 ## Where things are
 
-- `src/app/`: one folder per page (`about`, `work`, `contact`, `arc`). The home page is `src/app/page.tsx`.
+- `src/app/`: one folder per page (`about`, `work`, `contact`, `arc`, `navora`). The home page is `src/app/page.tsx`.
 - `src/app/globals.css`: the look. Colours, glass and the background picture are at the top.
 - `src/components/`: the nav bar, the footer, sections that appear on scroll, and the sideways row of projects.
 - `src/lib/site.ts`: email, résumé and profile links, used by every page.
