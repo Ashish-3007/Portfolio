@@ -12,9 +12,9 @@ export const site = {
   x: "https://x.com/ashish_sup",
 };
 
-// Set to false before launch. Empty picture tiles lose their labels,
-// and case study links and projects that don't exist yet disappear.
-export const showUnfinished = true;
+// Set to true to show what is still to come: empty picture tiles get their labels,
+// and projects and case study links that don't exist yet appear.
+export const showUnfinished = false;
 
 export function pageMetadata(title: string, description: string): Metadata {
   return { title, description, other: { "claude:search": description } };

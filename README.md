@@ -28,4 +28,4 @@ Then open http://localhost:3000.
 
 Search `src` for `<Todo` and `className="todo` to find every tile waiting for a picture or a link.
 
-Before launch, set `showUnfinished` to `false` in `src/lib/site.ts`. Case study links and projects that don't exist yet disappear, and empty picture tiles lose their labels.
+They are hidden for now. To show them, set `showUnfinished` to `true` in `src/lib/site.ts`.
