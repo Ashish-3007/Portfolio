@@ -243,8 +243,10 @@ a {
   font-size: 1.25rem;
 }
 .photo {
-  height: auto;
   aspect-ratio: 263 / 174;
+  border: 1px solid var(--line);
+  object-fit: cover;
+  object-position: 50% 22%; /* raise the second number to show less space above the head */
 }
 .hero-buttons {
   display: grid;
@@ -488,7 +490,17 @@ a {
   height: 100%;
 }
 .meme {
+  position: relative;
   grid-area: 1 / 2 / 3 / 3;
+  border: 1px solid var(--line);
+}
+/* Out of the flow, so the picture fills the tile without stretching the row */
+.meme img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  object-position: 65% 50%;
 }
 
 /* Footer */
@@ -607,6 +619,11 @@ footer {
       "interests interests";
   }
 }
+@media (min-width: 761px) and (max-width: 1000px) {
+  .socials {
+    font-size: 0.9rem;
+  }
+}
 @media (max-width: 760px) {
   .hero,
   .connect,
@@ -643,7 +660,7 @@ footer {
   }
   .meme {
     grid-area: auto;
-    aspect-ratio: 1;
+    aspect-ratio: 720 / 888;
   }
   .steps {
     grid-template-columns: 1fr 1fr;

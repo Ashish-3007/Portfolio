@@ -4,6 +4,8 @@ import ProjectTrack from "@/components/ProjectTrack";
 import Scene from "@/components/Scene";
 import Todo from "@/components/Todo";
 import navora from "@/images/navora.webp";
+import ashish from "@/images/ashish.webp";
+import cat from "@/images/cat.webp";
 import arc2 from "@/images/arc2.webp";
 import arc5 from "@/images/arc5.webp";
 import skipper from "@/images/skipper.webp";
@@ -23,7 +25,7 @@ const socials = [
   { label: "GitHub", href: site.github },
   { label: "Résumé", href: site.resume },
   { label: "Email", href: site.mailto },
-].filter(({ href }) => href || showUnfinished);
+];
 
 export default function HomePage() {
   return (
@@ -41,7 +43,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="hero-side">
-            <Todo className="photo">Your photo</Todo>
+            <Image className="photo" src={ashish} alt="Ashish Bhogan" preload />
             <div className="hero-buttons">
               <a className="tile press" href={site.resume}>
                 Résumé
@@ -226,17 +228,15 @@ export default function HomePage() {
           <ul className="socials">
             {socials.map(({ label, href }) => (
               <li key={label}>
-                {href ? (
-                  <a className="tile press" href={href}>
-                    {label}
-                  </a>
-                ) : (
-                  <Todo>{label}</Todo>
-                )}
+                <a className="tile press" href={href}>
+                  {label}
+                </a>
               </li>
             ))}
           </ul>
-          <Todo className="meme">Cat meme</Todo>
+          <div className="meme">
+            <Image src={cat} alt="Black cat standing up and holding out a paw for a handshake" />
+          </div>
         </div>
       </Scene>
     </>

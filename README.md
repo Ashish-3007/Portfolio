@@ -26,6 +26,5 @@ Then open http://localhost:3000.
 ## Still to fill in
 
 Search `src` for `<Todo` and `className="todo` to find every tile waiting for a picture or a link.
-Instagram and X addresses go in `src/lib/site.ts`.
 
-Before launch, set `showUnfinished` to `false` in `src/lib/site.ts`. Links and projects that don't exist yet disappear, and empty picture tiles lose their labels.
+Before launch, set `showUnfinished` to `false` in `src/lib/site.ts`. Case study links and projects that don't exist yet disappear, and empty picture tiles lose their labels.
