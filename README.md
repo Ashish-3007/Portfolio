@@ -17,13 +17,16 @@ Then open http://localhost:3000.
 
 ## Where things are
 
-- `src/app/`: one folder per page (`about`, `work`, `contact`, `arc`, `navora`). The home page is `src/app/page.tsx`.
-- `src/app/globals.css`: the look. Colours, glass and the background picture are at the top.
-- `src/components/`: the nav bar, the footer, sections that appear on scroll, and the sideways row of projects.
-- `src/lib/site.ts`: email, résumé and profile links, used by every page.
-- `src/images/meadow.webp`: the background picture. Replace it with a wider one (2560 px or more) under the same name.
+- `src/app/page.tsx`: the page, with all four projects, About and the album covers.
+- `src/app/globals.css`: the look. Colours are at the top.
+- `src/app/navora/`: the Navora case study, linked from the Navora section.
+- `src/app/work/` and `src/app/arc/`: old addresses that send people to the main page.
+- `src/components/Opening.tsx`: the headline, the knot and the Pull button.
+- `src/components/Band.tsx`: the shape the thread takes above each project.
+- `src/components/ArcWalk.tsx` and `Quiz.tsx`: the ARC screens and the Skipper quiz.
+- `src/components/Ending.tsx`: contact, with the cat.
+- `src/components/Counter.tsx`: how much is left, and Skip to contact.
+- `src/lib/thread.ts`: how the red thread is drawn.
+- `src/lib/site.ts`: email, résumé and profile links.
 
-## Still to fill in
-
-Search `src/app` for `className="todo` to find every dashed box waiting for words or a picture.
-They are hidden for now. To show them, set `showUnfinished` to `true` in `src/lib/site.ts`.
+The font is Anek Latin by Ek Type, under the SIL Open Font License in `src/fonts/LICENSE-anek.txt`.

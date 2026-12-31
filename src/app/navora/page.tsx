@@ -1,7 +1,7 @@
 import type { Viewport } from "next";
-import localFont from "next/font/local";
 import Image from "next/image";
 import Link from "next/link";
+import Band from "@/components/Band";
 import home from "@/images/navora_home.webp";
 import filters from "@/images/navora_filters.webp";
 import oldJobs from "@/images/navora_old_jobs.webp";
@@ -11,9 +11,7 @@ import lpg from "@/images/navora_lpg.webp";
 import { pageMetadata } from "@/lib/site";
 import styles from "./navora.module.css";
 
-const archivo = localFont({ src: "../../fonts/archivo.woff2", weight: "100 900", variable: "--font-archivo" });
-
-export const viewport: Viewport = { themeColor: "#f0f8ff" };
+export const viewport: Viewport = { themeColor: "#bfe3f0" };
 
 export const metadata = pageMetadata(
   "Navora case study by Ashish Bhogan",
@@ -22,7 +20,14 @@ export const metadata = pageMetadata(
 
 export default function NavoraPage() {
   return (
-    <article className={`${archivo.variable} ${styles.page}`}>
+    <main className={styles.page}>
+      <div className="bar">
+        <span className="left">Navora case study</span>
+        <Link className="skip" href="/#navora">
+          Back to portfolio
+        </Link>
+      </div>
+
       <header className={styles.opening}>
         <h1>
           <span>Same job title.</span> <span>Three different jobs.</span>
@@ -33,8 +38,9 @@ export default function NavoraPage() {
         </p>
       </header>
 
+      <Band shape="sea" background="#bfe3f0" />
+
       <figure className={styles.cards}>
-        <p className={styles.bubble}>So which one is mine?</p>
         <div>
           <Image src={bulk} alt="Marine Superintendent job card, tagged Bulk, in Shanghai" loading="eager" />
           <Image src={oil} alt="Marine Superintendent job card, tagged Oil and Chemical, in Chennai" loading="eager" />
@@ -144,15 +150,15 @@ export default function NavoraPage() {
       </section>
 
       <nav className={styles.next} aria-label="More work">
-        <Link href="/arc">
+        <Link href="/#arc">
           <span>Next project</span>
           <strong>ARC</strong>
         </Link>
-        <Link href="/work">
+        <Link href="/">
           <span>Back to</span>
-          <strong>All work</strong>
+          <strong>Portfolio</strong>
         </Link>
       </nav>
-    </article>
+    </main>
   );
 }
