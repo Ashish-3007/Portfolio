@@ -1,4 +1,5 @@
-import RandomImages from "@/components/RandomImages";
+import Slideshow from "@/components/Slideshow";
+import { random } from "@/lib/pictures";
 import { site } from "@/lib/site";
 
 export default function Footer() {
@@ -12,7 +13,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="footer-side">
-        <RandomImages />
+        <Slideshow pictures={random} name="the random pictures" />
       </div>
     </footer>
   );

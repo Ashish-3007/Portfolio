@@ -138,6 +138,14 @@ a {
 .bar a:hover {
   text-decoration: underline;
 }
+/* Read out by screen readers, not shown */
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
 .skip {
   position: absolute;
   left: -999px;
@@ -396,7 +404,7 @@ a {
 /* About me */
 .about {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr);
   grid-template-areas:
     "who who interests"
     "philosophy education interests"
@@ -446,33 +454,28 @@ a {
   grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
   gap: 1.75rem calc(var(--pad) * 1.5);
 }
-/* White heading on top, black panel filling the rest */
+/* Title on top, square slideshow filling the bottom */
 .interests {
   grid-area: interests;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   padding: 0;
   overflow: hidden;
 }
 .about .interests h3 {
   margin: 0;
   padding: var(--pad);
-  font-size: clamp(1.6rem, 2.5vw, 3.4rem);
-  line-height: 1.12;
-  letter-spacing: -0.01em;
+  font-size: clamp(2rem, 3.6vw, 5rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
 }
-.interests ul {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: 0.5rem;
-  padding: var(--pad);
-  background: var(--ink);
-  color: var(--paper);
-  font-size: clamp(1.5rem, 2vw, 2.6rem);
-  font-weight: 500;
-  line-height: 1.15;
+.interests .slideshow {
+  flex: none;
+  border-radius: 0;
+}
+.interests .slideshow:focus-visible {
+  outline-offset: -6px;
 }
 
 /* Connect */
@@ -572,7 +575,7 @@ footer {
 .footer-side {
   padding: var(--edge);
 }
-.random {
+.slideshow {
   position: relative;
   display: block;
   width: 100%;
@@ -585,17 +588,17 @@ footer {
   cursor: pointer;
 }
 /* The new picture fades in over the last one, which stays solid underneath */
-.random img {
+.slideshow img {
   position: absolute;
   inset: 0;
   height: 100%;
   object-fit: cover;
   opacity: 0;
 }
-.random .last {
+.slideshow .last {
   opacity: 1;
 }
-.random .now {
+.slideshow .now {
   z-index: 1;
   opacity: 1;
   transition: opacity 0.8s ease;
@@ -674,6 +677,14 @@ footer {
       "philosophy skills"
       "interests interests"
       "experience experience";
+  }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .interests {
+    flex-direction: row;
+  }
+  .interests .slideshow {
+    width: 50%;
   }
 }
 @media (max-width: 760px) {

@@ -3,6 +3,7 @@ import Link from "next/link";
 import Icon, { type IconName } from "@/components/Icon";
 import ProjectTrack from "@/components/ProjectTrack";
 import Scene from "@/components/Scene";
+import Slideshow from "@/components/Slideshow";
 import Todo from "@/components/Todo";
 import navora from "@/images/navora.webp";
 import ashish from "@/images/ashish.webp";
@@ -12,6 +13,7 @@ import arc5 from "@/images/arc5.webp";
 import skipper from "@/images/skipper.webp";
 import uunsCheckout from "@/images/uuns_checkout.webp";
 import kaveri from "@/images/kaveri.webp";
+import { interests } from "@/lib/pictures";
 import { pageMetadata, showUnfinished, site } from "@/lib/site";
 
 export const metadata = pageMetadata(
@@ -168,14 +170,11 @@ export default function HomePage() {
           </div>
           <div className="tile interests">
             <h3>Interests and inspirations</h3>
-            {/* Pictures of things Ashish does and loves go here */}
-            <ul>
-              <li>Music</li>
-              <li>Dune</li>
-              <li>Star Wars</li>
-              <li>Interstellar</li>
-              <li>Blade Runner 2049</li>
-            </ul>
+            <p className="unseen">
+              Music and films, like The Neighbourhood, Cigarettes After Sex, Her’s, Daft Punk, Tame Impala, Dune, Star
+              Wars, Interstellar, Project Hail Mary and Blade Runner 2049.
+            </p>
+            <Slideshow pictures={interests} name="the pictures of my interests" />
           </div>
           <div className="tile experience">
             <h3>Professional experience</h3>
