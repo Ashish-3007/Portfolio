@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashish Bhogan, UI/UX designer</title>
+<meta name="description" content="Ashish Bhogan is a UI/UX designer in Mumbai. Bring me the tangled part.">
+<meta name="theme-color" content="#f5c2d0">
+<style>
+@font-face{font-family:Anek;src:url(src/fonts/anek.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap}
+:root{
+  --petal:#f5c2d0; --thread:#e3241b; --ink:#0f2e24;
+  --sky:#bfe3f0; --night:#2a2b3d; --cell:#dfe56e; --lamp:#f2c583;
+  --edge:clamp(20px,4.5vw,88px);
+  --here:var(--petal);
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--petal)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{font:400 clamp(1.0625rem,.95rem + .4vw,1.375rem)/1.5 Anek,"Trebuchet MS",sans-serif;color:var(--ink);overflow-x:clip}
+img,canvas{display:block}
+img{max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:2px}
+button{font:inherit;color:inherit;cursor:pointer}
+ul{list-style:none;padding:0}
+h1,h2{font-weight:700;letter-spacing:-.03em;line-height:.92;text-wrap:balance}
+h1{font-size:clamp(3.5rem,min(11.4vw,21svh),15rem)}
+h2{font-size:clamp(2.7rem,6.6vw,8rem)}
+h3{font-size:1em;font-weight:700;line-height:1.3}
+p{max-width:34em;text-wrap:pretty}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:4px}
+.jump{position:fixed;left:12px;top:-80px;z-index:30;background:#fff;color:var(--ink);padding:12px 18px}
+.jump:focus{top:12px}
+
+/* The counter: says how much is left, and lets you skip */
+.bar{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--edge);pointer-events:none}
+.bar>*{pointer-events:auto;border-radius:99px;padding:.55em 1.1em .45em;font-size:1rem;line-height:1.3;min-height:44px;display:flex;align-items:center}
+.left{background:var(--ink);color:#fff;font-weight:500}
+.skip{background:#fff;color:var(--ink);font-weight:600;text-decoration:none}
+.skip:hover{background:var(--ink);color:#fff}
+.skip[hidden]{display:none}
+
+/* Opening */
+.open{height:230svh}
+.pin{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden}
+.pin canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.say{position:relative;padding:calc(76px + 2svh) var(--edge) 0;display:grid;grid-template-columns:auto minmax(15em,22em);justify-content:space-between;align-items:end;gap:24px 40px}
+.say p{padding-bottom:.6em}
+.knob{position:absolute;z-index:3;left:0;top:0;width:84px;height:84px;margin:-42px 0 0 -42px;border:0;border-radius:50%;background:var(--thread);color:#fff;font-weight:700;font-size:1.25rem;line-height:1;padding:.15em 0 0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.knob:active{cursor:grabbing}
+.knob:focus-visible{outline-color:var(--ink);border-radius:50%}
+.stops{position:absolute;z-index:2;inset:0;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.stops.on{opacity:1;visibility:visible}
+.stops a{position:absolute;text-decoration:none;font-weight:700;font-size:clamp(1.05rem,2.3vw,2.4rem);line-height:1.1;padding-top:44px;margin-top:-13px;white-space:nowrap}
+.stops a::before{content:"";position:absolute;top:0;left:0;width:26px;height:26px;border-radius:50%;background:#fff;border:6px solid var(--ink)}
+.stops a:hover{text-decoration:underline}
+.stops span{display:block;font-weight:400;font-size:1rem;line-height:1.35;margin-top:.3em;white-space:normal;max-width:12em}
+
+/* A project takes the whole page, in its own colour */
+.job{background:var(--here);padding:0 var(--edge) clamp(72px,11vw,180px)}
+.band{width:calc(100% + var(--edge)*2);margin-inline:calc(var(--edge)*-1);height:clamp(170px,25vw,360px)}
+.meta{margin-top:1.1em}
+.navora{--here:var(--sky)}
+.navora .top{display:grid;grid-template-columns:1.7fr 1fr;gap:32px 6vw;align-items:end}
+.navora .shots{position:relative;margin-top:clamp(36px,5vw,80px);padding-right:11%}
+.navora .shots img:first-child{width:100%}
+.navora .shots img:last-child{position:absolute;right:0;bottom:-7%;width:21%;border:clamp(4px,.6vw,10px) solid var(--sky);border-radius:clamp(10px,1.8vw,28px);box-sizing:content-box}
+
+.arc{--here:var(--night);color:#fbe8c8}
+.arc .walk{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,350px);gap:40px 9vw;align-items:center}
+.phone{border-radius:34px;overflow:hidden;border:2px solid #6d6f90;aspect-ratio:780/1618}
+.phone img{width:100%}
+.note{margin-top:clamp(32px,4vw,64px);min-height:8.4em}
+.note h3{font-size:1.5em;margin-bottom:.25em;color:#ffcb6e}
+.go{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.btn{border:0;border-radius:6px;min-height:52px;padding:.5em 1.5em .4em;font-weight:600;background:#ff9d00;color:#1d1e2c}
+.btn.plain{background:none;color:#fbe8c8;padding-inline:.8em;text-decoration:underline;text-underline-offset:.25em}
+.btn[hidden]{display:none}
+
+.skipper{--here:var(--cell)}
+.skipper .try{display:grid;grid-template-columns:1.45fr 1fr;gap:32px 4vw;margin-top:clamp(36px,5vw,72px);align-items:start}
+.skipper figure img{width:100%;border-radius:8px}
+.skipper figcaption{margin-top:.7em;font-size:1rem}
+.quiz{background:#dfe9f2;color:#14213f;border-radius:10px;padding:clamp(18px,2vw,32px);border:0;min-width:0}
+.quiz legend{float:left;width:100%;font-weight:700;font-size:1.35em;line-height:1.2;margin-bottom:.7em;padding:0}
+.quiz button{display:block;width:100%;text-align:left;background:none;border:2px solid #14213f;border-radius:8px;min-height:50px;padding:.4em .9em .3em;margin-bottom:10px;clear:both}
+.quiz .pick:hover{background:#fff}
+.quiz .wrong{border-style:dashed;opacity:.65}
+.quiz .right,.quiz .right:hover{background:#14213f;color:#fff}
+.quiz .next{width:auto;margin:14px 0 0 auto;padding-inline:1.5em;font-weight:700;transition:background .3s,color .3s}
+.quiz .next[aria-disabled=true]{border-color:#93a1b5;color:#5a6880;cursor:not-allowed}
+.quiz .next[aria-disabled=false]{background:#c23c0a;border-color:#c23c0a;color:#fff}
+.quiz p{min-height:3.6em;font-size:1rem;padding-top:.6em}
+
+.uuns{--here:var(--lamp)}
+.uuns .cloth{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px 6vw;align-items:end}
+.uuns .cloth>img{width:100%}
+.uuns .cloth div img{margin-top:clamp(28px,4vw,64px);width:100%}
+
+/* Me */
+.me{padding-top:clamp(80px,11vw,180px)}
+.wrap{padding-inline:var(--edge)}
+.who,.facts,.rules li{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:40px 6vw}
+.who{align-items:end}
+.who p{margin-top:1.3em}
+.who img{width:100%}
+.rules,.facts,.line{margin-top:clamp(72px,9vw,150px)}
+.rules li{row-gap:4px;align-items:baseline;padding:.32em 0}
+.rules strong{font-size:clamp(1.7rem,3.9vw,4.4rem);line-height:1.05;letter-spacing:-.02em;font-weight:700}
+.facts{row-gap:56px}
+.facts h2{font-size:clamp(1.7rem,2.6vw,2.8rem);line-height:1.05;margin-bottom:.9em;letter-spacing:-.02em}
+.facts .past li{display:grid;grid-template-columns:9.5em 1fr;gap:0 24px;margin-bottom:1.5em}
+.facts .also li{margin-bottom:1em}
+.line{overflow-x:auto;scrollbar-width:none}
+.line::-webkit-scrollbar{display:none}
+.line:focus-visible{outline-offset:-4px}
+.hang{position:relative;width:max(100%,1300px);height:clamp(270px,20vw,460px)}
+.hang svg{position:absolute;inset:0;width:100%;height:100%}
+.hang img{position:absolute;width:10.4%;aspect-ratio:1;object-fit:cover;transform-origin:50% 0;transform:rotate(var(--r));transition:transform .5s cubic-bezier(.3,1.8,.5,1)}
+.hang img:hover{transform:rotate(calc(var(--r)*-1.6))}
+
+/* End */
+.end{position:relative;padding:clamp(80px,11vw,170px) var(--edge) clamp(40px,5vw,80px);overflow:hidden}
+.end canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.bye{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);gap:0 6vw}
+.bye>img{width:100%;align-self:center}
+.gap{height:clamp(210px,23vw,360px)}
+.mail{position:relative;font-size:clamp(1.5rem,3.1vw,3.4rem);font-weight:700;letter-spacing:-.02em;line-height:1.1;display:inline-block}
+.links{display:flex;flex-wrap:wrap;gap:4px 1.6em;margin-top:.9em;position:relative}
+.links a{min-height:44px;display:flex;align-items:center}
+
+@media (max-width:760px){
+  h1{font-size:clamp(3rem,16vw,6rem)}
+  .say{grid-template-columns:1fr;gap:18px}
+  .open{height:200svh}
+  .knob{width:68px;height:68px;margin:-34px 0 0 -34px;font-size:1.1rem}
+  .stops span{display:none}
+  .bar>*{font-size:.9375rem;padding-inline:.95em}
+  .navora .top,.arc .walk,.skipper .try,.uuns .cloth,.who,.rules li,.facts,.bye{grid-template-columns:minmax(0,1fr)}
+  .rules li{padding:.7em 0}
+  .phone{width:min(100%,270px)}
+  .navora .shots{padding-right:0;padding-bottom:34%}
+  .navora .shots img:last-child{width:38%;bottom:0;right:4%}
+  .facts .past li{grid-template-columns:1fr}
+  .who img,.bye>img{max-width:300px}
+}
+@media (max-height:520px){.open{height:auto}.pin{position:relative}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="jump" href="#navora">Skip to the projects</a>
+<div class="bar">
+  <span class="left" id="left">4 projects, then me</span>
+  <a class="skip" id="skip" href="#end">Skip to contact</a>
+</div>
+
+<main>
+<section class="open" id="open">
+  <div class="pin" id="pin">
+    <div class="say">
+      <h1>Bring me<br>the tangled<br>part.</h1>
+      <p>I’m Ashish Bhogan, a UI/UX designer in Mumbai. A long form, a heavy page, a checkout people leave: I’ll find the calm way through.</p>
+    </div>
+    <canvas id="knot" aria-hidden="true"></canvas>
+    <nav class="stops" id="stops" aria-label="Projects">
+      <a href="#navora">Navora<span>Recruitment site</span></a>
+      <a href="#arc">ARC<span>Onboarding flow</span></a>
+      <a href="#skipper">Skipper<span>Interactive textbook</span></a>
+      <a href="#uuns">UUNS<span>Online shop</span></a>
+    </nav>
+    <button class="knob" id="knob" type="button" aria-label="Pull the thread straight">Pull</button>
+  </div>
+</section>
+
+<section class="job navora" id="navora" data-left="Navora, then 3 more">
+  <canvas class="band" data-shape="sea" data-bg="#bfe3f0" aria-hidden="true"></canvas>
+  <div class="top">
+    <h2>A recruitment site that puts the jobs first.</h2>
+    <div>
+      <p>Navora finds people for work at sea. Whoever lands here is looking for a role, so “Explore roles” is the first button on the page.</p>
+      <p class="meta"><b>Navora</b>, landing page, 2026. Made at work.</p>
+    </div>
+  </div>
+  <div class="shots">
+    <img src="src/images/navora.webp" width="1440" height="900" alt="Navora homepage: “A clearer course for maritime careers” beside a container ship in port">
+    <img src="src/images/navora_m.webp" width="500" height="930" alt="The same page on a phone">
+  </div>
+</section>
+
+<section class="job arc" id="arc" data-left="ARC, then 2 more">
+  <canvas class="band" data-shape="steps" data-bg="#2a2b3d" aria-hidden="true"></canvas>
+  <div class="walk">
+    <div>
+      <h2>Sign-up in five steps, and two of them can wait.</h2>
+      <p class="meta"><b>ARC</b>, an app for pop culture fans, 2024. Personal project. Walk through it:</p>
+      <div class="note" id="note" aria-live="polite"></div>
+      <div class="go">
+        <button class="btn" id="fwd" type="button">Continue</button>
+        <button class="btn plain" id="back" type="button">Back</button>
+      </div>
+    </div>
+    <div class="phone"><img id="screen" src="src/images/arc2.webp" width="780" height="1618" alt="ARC sign-up screen"></div>
+  </div>
+</section>
+
+<section class="job skipper" id="skipper" data-left="Skipper, then 1 more">
+  <canvas class="band" data-shape="tick" data-bg="#dfe56e" aria-hidden="true"></canvas>
+  <h2>The Next button wakes up when you get it right.</h2>
+  <p class="meta"><b>Skipper</b>, an interactive textbook, 2025. Personal project. Go on, take the quiz.</p>
+  <div class="try">
+    <figure>
+      <img src="src/images/skipper.webp" width="864" height="432" alt="Skipper lesson. What is a cell? A cell is the basic structural and functional unit of all living organisms. Discovered by Robert Hooke in 1665.">
+      <figcaption>The lesson. The answer is in the first paragraph.</figcaption>
+    </figure>
+    <fieldset class="quiz" id="quiz">
+      <legend>Who discovered cells?</legend>
+      <button class="pick" type="button">Charles Darwin</button>
+      <button class="pick" type="button">Robert Hooke</button>
+      <button class="pick" type="button">Louis Pasteur</button>
+      <button class="pick" type="button">Gregor Mendel</button>
+      <button class="next" id="next" type="button" aria-disabled="true">Next question</button>
+      <p id="said" role="status">Pick one. Next is asleep until you get it right.</p>
+    </fieldset>
+  </div>
+</section>
+
+<section class="job uuns" id="uuns" data-left="Last project">
+  <canvas class="band" data-shape="pleats" data-bg="#f2c583" aria-hidden="true"></canvas>
+  <div class="cloth">
+    <img src="src/images/kaveri.webp" width="996" height="996" alt="Model in a blue silk saree, with the name Kaveri lettered across the picture">
+    <div>
+      <h2>The first site someone trusted me with.</h2>
+      <p class="meta"><b>UUNS</b>, an online shop, 2024. My teacher needed a website and let me design it.</p>
+      <img src="src/images/uuns_checkout.webp" width="1500" height="738" alt="UUNS checkout, with address on the left and payment on the right">
+    </div>
+  </div>
+</section>
+
+<section class="me" id="me" data-left="Just me left">
+  <div class="wrap">
+    <div class="who">
+      <div>
+        <h2>That website is how I became a designer.</h2>
+        <p>I was studying IT engineering when I took a UI/UX course. Then my teacher let me design her site, and I felt more confident and more satisfied doing that than anything I’d worked on before.</p>
+      </div>
+      <img src="src/images/ashish.webp" width="1192" height="1590" alt="Ashish Bhogan">
+    </div>
+
+    <ul class="rules" aria-label="My three rules">
+      <li><strong>Ask one thing at a time.</strong><span>It’s why each project here gets the whole page.</span></li>
+      <li><strong>Say how much is left.</strong><span>It’s what the counter at the top is for.</span></li>
+      <li><strong>Let people skip what can wait.</strong><span>It’s the button across from the counter.</span></li>
+    </ul>
+
+    <div class="facts">
+      <div class="past">
+        <h2>Where I’ve worked</h2>
+        <ul>
+          <li><span>Now</span><div><h3>Navora</h3><p>Growth marketing and AI operations intern. The website, daily recruitment posts, video and newsletters.</p></div></li>
+          <li><span>Feb to Aug 2026</span><div><h3>BOMBAYDC</h3><p>Content manager. Website content for Godrej, RMZ, Rustomjee, Tata Chemicals and VIP Bags.</p></div></li>
+          <li><span>Dec 2024 to Mar 2025</span><div><h3>CortexDynamics</h3><p>UI/UX designer. Led the design team on MeloDash and Filmshoppee.</p></div></li>
+        </ul>
+      </div>
+      <div class="also">
+        <h2>What I bring</h2>
+        <ul>
+          <li><h3>Design</h3>Figma, landing pages, onboarding</li>
+          <li><h3>Code</h3>HTML, JavaScript, Python, SQL. Enough to talk to the people who build it.</li>
+          <li><h3>Content</h3>Website copy, newsletters, video</li>
+          <li><h3>Degree</h3>B.E. in Information Technology, Thakur College of Engineering, 8.99 CGPA</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="line" tabindex="0" role="group" aria-label="Music and films I love. Scrolls sideways.">
+    <div class="hang">
+      <svg aria-hidden="true" viewBox="0 0 1000 100" preserveAspectRatio="none"><path fill="none" stroke="#e3241b" stroke-width="9" vector-effect="non-scaling-stroke" d="M-5 6 Q500 44 1005 6"/></svg>
+      <img src="src/images/interests/wiped-out.webp" alt="Wiped Out! by The Neighbourhood" style="left:3.2%;top:11.9%;--r:-4deg">
+      <img src="src/images/interests/interstellar.webp" alt="Interstellar" style="left:15.15%;top:18.3%;--r:3deg">
+      <img src="src/images/interests/currents.webp" alt="Currents by Tame Impala" style="left:27.1%;top:22.6%;--r:-2deg">
+      <img src="src/images/interests/invitation-to-hers.webp" alt="Invitation to Her’s" style="left:39.05%;top:24.8%;--r:5deg">
+      <img src="src/images/interests/dune.webp" alt="Dune: Part Three" style="left:51%;top:24.7%;--r:-3deg">
+      <img src="src/images/interests/cry.webp" alt="Cry by Cigarettes After Sex" style="left:62.95%;top:22.5%;--r:2deg">
+      <img src="src/images/interests/project-hail-mary.webp" alt="Project Hail Mary" style="left:74.9%;top:18.1%;--r:-5deg">
+      <img src="src/images/interests/random-access-memories.webp" alt="Random Access Memories by Daft Punk" style="left:86.85%;top:11.6%;--r:4deg">
+    </div>
+  </div>
+  <p class="wrap">Music and films I love, hung out to dry.</p>
+</section>
+
+<section class="end" id="end" data-left="Nothing left. Say hi.">
+  <canvas id="tail" aria-hidden="true"></canvas>
+  <div class="bye">
+    <img id="cat" src="src/images/cat.webp" width="720" height="888" alt="Black cat standing up, holding out a paw">
+    <div>
+      <h2>Got another tangle?</h2>
+      <div class="gap" id="gap"></div>
+      <!-- Swap this link for your email address when you're ready -->
+      <a class="mail" href="https://www.linkedin.com/in/ashish-bhogan/">Message me on LinkedIn</a>
+      <div class="links">
+        <a href="https://drive.google.com/file/d/1Hs7WZNNKykwiJ5IvZ_zs4y_8HJty5F9c/view">Résumé</a>
+        <a href="https://github.com/Ashish-3007">GitHub</a>
+        <a href="https://www.instagram.com/_ashish.3007">Instagram</a>
+        <a href="https://x.com/ashish_sup">X</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = v => v * v * (3 - 2 * v);
+const TAU = Math.PI * 2;
+const thick = () => clamp(innerWidth * .009, 7, 15);
+
+/* ---------- One thread, drawn everywhere ---------- */
+function fit(c) {
+  const d = Math.min(devicePixelRatio || 1, 2), w = c.clientWidth, h = c.clientHeight;
+  if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); }
+  const x = c.getContext("2d");
+  x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, h);
+  return [x, w, h];
+}
+// Short pieces, each with a gap in the background colour, so the thread passes over itself.
+function draw(x, pts, bg) {
+  const w = thick(), n = 5;
+  x.lineJoin = "round";
+  const go = (a, b) => { x.beginPath(); x.moveTo(...pts[a]); for (let i = a + 1; i <= b; i++) x.lineTo(...pts[i]); x.stroke(); };
+  for (let i = 0; i < pts.length - 1; i += n) {
+    const e = Math.min(i + n, pts.length - 1);
+    x.lineCap = "butt"; x.strokeStyle = bg; x.lineWidth = w * 1.9; go(i, e);
+    x.lineCap = "round"; x.strokeStyle = "#e3241b"; x.lineWidth = w; go(Math.max(0, i - n), e);
+  }
+}
+// t: 0 is a knot, 1 is straight. The pulled end (right) comes loose first.
+function thread({ x0, x1, y, rx, ry, t, shape = () => 0, from = .12, to = .95 }) {
+  const pts = [], N = 640;
+  for (let i = 0; i <= N; i++) {
+    const u = i / N, k = clamp((u - from) / (to - from));
+    const a = ease(clamp((1 - t) * 1.6 - .6 * u)) * Math.pow(Math.max(0, Math.sin(Math.PI * k)), .8);
+    const dx = Math.sin(TAU * 3 * u + .7) * .62 + Math.sin(TAU * 8 * u + 1.1) * .38;
+    const dy = Math.sin(TAU * 5 * u + .4) * .6 + Math.cos(TAU * 11 * u + 2) * .4;
+    const base = typeof y === "function" ? y(u) : y;
+    pts.push([x0 + (x1 - x0) * u + dx * rx * a, base + dy * ry * a + shape(u) * ease(clamp(t * 1.4 - .4 * (1 - u)))]);
+  }
+  return pts;
+}
+
+/* ---------- Opening: scrolling, dragging and the button all pull the same thread ---------- */
+const opener = $("open"), pin = $("pin"), knob = $("knob"), stops = $("stops");
+const pull = () => Math.max(1, (opener.offsetHeight - pin.offsetHeight) * .75);
+let knobT = 0;
+function opening() {
+  const flat = opener.offsetHeight - pin.offsetHeight < 10;
+  const t = knobT = flat ? 1 : clamp(scrollY / pull());
+  const [x, w, h] = fit($("knot"));
+  const small = w <= 760, line = h * (small ? .76 : .74);
+  const kx = w * (small ? .8 : .86) + t * w * .06;
+  draw(x, thread({ x0: -30, x1: kx, y: line, rx: w * (small ? .3 : .25), ry: h * (small ? .15 : .25), t }), "#f5c2d0");
+  knob.style.transform = `translate(${kx}px,${line}px)`;
+  const done = t > .93;
+  if (stops.classList.contains("on") !== done) {
+    stops.classList.toggle("on", done);
+    knob.textContent = done ? "Go" : "Pull";
+    knob.setAttribute("aria-label", done ? "Go to the first project" : "Pull the thread straight");
+  }
+  const at = small ? [.05, .27, .44, .64] : [.045, .25, .45, .67];
+  [...stops.children].forEach((a, i) => { a.style.left = w * at[i] + "px"; a.style.top = line + "px"; });
+}
+let grab = null, dragged = false;
+knob.addEventListener("pointerdown", e => { grab = { x: e.clientX, t: knobT }; dragged = false; knob.setPointerCapture(e.pointerId); });
+knob.addEventListener("pointermove", e => {
+  if (!grab) return;
+  const d = e.clientX - grab.x;
+  if (Math.abs(d) > 6) dragged = true;
+  if (dragged) scrollTo({ top: clamp(grab.t + d / Math.min(110, innerWidth * .16)) * pull(), behavior: "instant" });
+});
+for (const n of ["pointerup", "pointercancel"]) knob.addEventListener(n, () => { grab = null; setTimeout(() => dragged = false, 50); });
+knob.addEventListener("click", () => {
+  if (dragged) return;
+  if (knobT > .93) $("navora").scrollIntoView(); else scrollTo({ top: pull() + 2 });
+});
+
+/* ---------- Between projects the thread takes the project's shape ---------- */
+const shapes = {
+  sea: h => u => Math.sin(TAU * 7 * u) * h * .13 * Math.sin(Math.PI * u),
+  // Five steps. The last two are lower: they can wait.
+  steps: h => u => { let s = 0; for (let i = 0; i < 5; i++) { const d = Math.abs(u - (.18 + i * .16)); s -= ease(clamp((.052 - d) / .014)) * h * (i < 3 ? .42 : .17); } return s; },
+  tick: h => u => { const a = .44, b = .485, c = .57; return u < a || u > c + .035 ? 0 : u < b ? (u - a) / (b - a) * h * .26 : u < c ? h * .26 - (u - b) / (c - b) * h * .66 : -h * .4 * (1 - (u - c) / .035); },
+  pleats: h => u => Math.sin(TAU * 26 * (u - .3)) * h * .3 * ease(clamp((u - .3) / .06)) * ease(clamp((.7 - u) / .06)),
+};
+function band(c) {
+  const r = c.getBoundingClientRect();
+  if (r.bottom < -50 || r.top > innerHeight + 50) return;
+  const [x, w, h] = fit(c);
+  const t = clamp((innerHeight * .98 - r.top) / (innerHeight * .62));
+  draw(x, thread({ x0: -20, x1: w + 20, y: h * .56, rx: w * .12, ry: h * .36, t, shape: shapes[c.dataset.shape](h), from: .2, to: .8 }), c.dataset.bg);
+}
+
+/* ---------- The end: the cat has the thread, and it tangles again ---------- */
+function tail() {
+  const c = $("tail"), r = c.getBoundingClientRect();
+  if (r.top > innerHeight + 50 || r.bottom < 0) return;
+  const [x, w] = fit(c), cat = $("cat").getBoundingClientRect(), g = $("gap").getBoundingClientRect();
+  const t = 1 - ease(clamp((innerHeight * .8 - r.top) / (innerHeight * .6)));
+  const mid = g.top - r.top + g.height / 2, beside = cat.right < g.left;
+  const px = beside ? cat.left + cat.width * .8 : -20, py = beside ? cat.top - r.top + cat.height * .455 : mid;
+  draw(x, thread({ x0: px, x1: w + 20, y: u => py + (mid - py) * ease(clamp(u / .25)), rx: w * .1, ry: g.height * .4, t, from: beside ? .2 : .05, to: .97 }), "#f5c2d0");
+}
+
+/* ---------- Counter ---------- */
+const parts = [...document.querySelectorAll("[data-left]")], bands = [...document.querySelectorAll(".band")];
+function count() {
+  let say = "4 projects, then me", last = false;
+  for (const p of parts) if (p.getBoundingClientRect().top < innerHeight * .5) { say = p.dataset.left; last = p.id === "end"; }
+  if ($("left").textContent !== say) $("left").textContent = say;
+  $("skip").hidden = last;
+}
+let due = false;
+function frame() { due = false; if (scrollY < opener.offsetHeight) opening(); bands.forEach(band); tail(); count(); }
+const ask = () => { if (!due) { due = true; requestAnimationFrame(frame); } };
+addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); addEventListener("load", ask);
+document.fonts.ready.then(ask); frame();
+
+/* ---------- ARC walk-through ---------- */
+const steps = [
+  ["arc2", "Step 1 of 5: account", "Google sits above the form, so most of the typing is optional.", "Continue"],
+  ["arc3", "Step 2 of 5: name", "“What’s your made up name?” sounds like the app, not a database.", "Continue"],
+  ["arc4", "Step 3 of 5: details", "Bio, birthday, location and website, kept together. After this, the rest is optional.", "Continue"],
+  ["arc5", "Step 4 of 5: photo", "This one can wait, so Skip is right under the button.", "Skip"],
+  ["arc7", "You’re all set", "Step 5 asks what you’re into, and you can skip that too. Either way, you land here.", "Start again"],
+];
+let step = 0;
+function arc() {
+  const [file, h, p, go] = steps[step];
+  $("screen").src = `src/images/${file}.webp`; $("screen").alt = "ARC screen. " + h;
+  $("note").innerHTML = `<h3>${h}</h3><p>${p}</p>`;
+  $("fwd").textContent = go; $("back").hidden = step === 0;
+}
+$("fwd").onclick = () => { step = (step + 1) % steps.length; arc(); };
+$("back").onclick = () => { step--; arc(); if (!step) $("fwd").focus(); };
+arc();
+
+/* ---------- Skipper quiz ---------- */
+let tries = 0, awake = false;
+$("quiz").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const said = $("said"), next = $("next");
+  if (b === next) {
+    said.textContent = awake ? "And that’s Skipper. You move on once it has clicked, not before." : "Still asleep. Pick the right answer first.";
+  } else if (!awake) {
+    tries++;
+    if (b.textContent === "Robert Hooke") {
+      awake = true; b.classList.add("right"); next.setAttribute("aria-disabled", "false");
+      said.textContent = tries === 1 ? "Right, first try. Next is awake." : "Right. Next is awake.";
+    } else { b.classList.add("wrong"); said.textContent = `Not ${b.textContent}. Have another look at the lesson.`; }
+  }
+};
+</script>
+</body>
+</html>
