@@ -24,9 +24,11 @@ Then open http://localhost:3000.
 - `src/components/Opening.tsx`: the headline, the knot and the Pull button.
 - `src/components/Band.tsx`: the shape the thread takes above each project.
 - `src/components/ArcWalk.tsx` and `Quiz.tsx`: the ARC screens and the Skipper quiz.
+- `src/components/JobsVideo.tsx`: the video and its Play button in the Navora case study.
 - `src/components/Ending.tsx`: contact, with the cat.
 - `src/components/Counter.tsx`: how much is left, and Skip to contact.
 - `src/lib/thread.ts`: how the red thread is drawn.
-- `src/lib/site.ts`: email, résumé and profile links.
+- `src/lib/site.ts`: the site address, email, résumé and profile links.
+- `src/app/opengraph-image.png` and `src/app/navora/opengraph-image.png`: the pictures shown when a link is shared.
 
 The font is Anek Latin by Ek Type, under the SIL Open Font License in `src/fonts/LICENSE-anek.txt`.

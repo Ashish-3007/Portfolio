@@ -41,7 +41,9 @@ export default function Opening() {
           x1: end,
           y: () => line,
           rx: w * (phone ? 0.3 : 0.25),
-          ry: h * (phone ? 0.15 : 0.25),
+          ry: h * (phone ? 0.13 : 0.21),
+          // On a wide screen the headline reaches down here, so keep the loops to its right.
+          lean: phone ? 0 : w * 0.075,
           t,
         });
         draw(ctx, points, "#f5c2d0");

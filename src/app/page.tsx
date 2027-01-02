@@ -25,6 +25,7 @@ import { pageMetadata } from "@/lib/site";
 export const metadata = pageMetadata(
   "Ashish Bhogan, UI/UX designer",
   "Portfolio of Ashish Bhogan, a UI/UX designer in Mumbai. Bring me the tangled part.",
+  "/",
 );
 
 // Hung on the thread left to right. The line only fits eight.

@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useLayoutEffect, useRef } from "react";
 import cat from "@/images/cat.webp";
 import { site } from "@/lib/site";
-import { clamp, draw, ease, fit, onScroll, thread } from "@/lib/thread";
+import { clamp, draw, ease, fit, onScroll, still, thread } from "@/lib/thread";
 
 // Contact. The cat has the thread, and it tangles again as you scroll.
 export default function Ending() {
@@ -31,7 +31,7 @@ export default function Ending() {
           y: (u) => startY + (middle - startY) * ease(clamp(u / 0.25)),
           rx: w * 0.1,
           ry: space.height * 0.4,
-          t: 1 - ease(clamp((innerHeight * 0.8 - box.top) / (innerHeight * 0.6))),
+          t: still() ? 0 : 1 - ease(clamp((innerHeight * 0.8 - box.top) / (innerHeight * 0.6))),
           from: beside ? 0.2 : 0.05,
           to: 0.97,
         });

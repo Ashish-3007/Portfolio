@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
-import { TAU, clamp, draw, ease, fit, onScroll, thread } from "@/lib/thread";
+import { TAU, clamp, draw, ease, fit, onScroll, still, thread } from "@/lib/thread";
 
 // What the thread turns into above each project. `u` runs from 0 (left) to 1 (right), `h` is the height.
 const shapes = {
@@ -41,7 +41,7 @@ export default function Band({ shape, background }: { shape: keyof typeof shapes
           y: () => h * 0.56,
           rx: w * 0.12,
           ry: h * 0.36,
-          t: clamp((innerHeight * 0.98 - box.top) / (innerHeight * 0.62)),
+          t: still() ? 1 : clamp((innerHeight * 0.98 - box.top) / (innerHeight * 0.62)),
           shape: (u) => shapes[shape](u, h),
           from: 0.2,
           to: 0.8,

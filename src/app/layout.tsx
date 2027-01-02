@@ -1,6 +1,7 @@
-import type { Viewport } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
+import { site } from "@/lib/site";
 import "./globals.css";
 
 const anek = localFont({
@@ -9,6 +10,8 @@ const anek = localFont({
   declarations: [{ prop: "font-stretch", value: "75% 125%" }],
   variable: "--font-anek",
 });
+
+export const metadata: Metadata = { metadataBase: new URL(site.url) };
 
 export const viewport: Viewport = { themeColor: "#f5c2d0" };
 

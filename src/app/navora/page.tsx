@@ -2,11 +2,13 @@ import type { Viewport } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Band from "@/components/Band";
+import JobsVideo from "@/components/JobsVideo";
 import home from "@/images/navora_home.webp";
 import filters from "@/images/navora_filters.webp";
 import oldJobs from "@/images/navora_old_jobs.webp";
 import bulk from "@/images/navora_bulk.webp";
 import oil from "@/images/navora_oil.webp";
+import tag from "@/images/navora_tag.webp";
 import lpg from "@/images/navora_lpg.webp";
 import { pageMetadata } from "@/lib/site";
 import styles from "./navora.module.css";
@@ -16,6 +18,7 @@ export const viewport: Viewport = { themeColor: "#bfe3f0" };
 export const metadata = pageMetadata(
   "Navora case study by Ashish Bhogan",
   "Case study: a homepage redesign that makes maritime jobs easier to tell apart and easier to find.",
+  "/navora",
 );
 
 export default function NavoraPage() {
@@ -87,6 +90,10 @@ export default function NavoraPage() {
               Three listings can all say Marine Superintendent and mean bulk carriers, LPG, or oil and chemical tankers.
               I turned that detail into a coloured tag at the top of the card, so candidates see it first.
             </p>
+            <figure className={styles.tag}>
+              <Image src={tag} alt="Top of a job card: an LPG tag, then Marine Superintendent, then Kochi, India" />
+              <figcaption>The LPG job. The old card said “(LPG)” under the title.</figcaption>
+            </figure>
           </div>
         </div>
       </section>
@@ -104,23 +111,9 @@ export default function NavoraPage() {
             </p>
           </div>
         </div>
-        <figure>
-          <div className={styles.screen}>
-            <Image src={filters} alt="Jobs heading with department, location and job type filters, search, and View All Openings" />
-            <video
-              src="/navora-jobs.mp4"
-              poster="/navora-jobs-poster.webp"
-              width={1300}
-              height={606}
-              controls
-              muted
-              playsInline
-              preload="none"
-              aria-label="Six job cards appearing one after another"
-            />
-          </div>
-          <figcaption>The new jobs section. Press play to see the cards arrive.</figcaption>
-        </figure>
+        <JobsVideo>
+          <Image src={filters} alt="Jobs heading with department, location and job type filters, search, and View All Openings" />
+        </JobsVideo>
       </section>
 
       <section className={styles.decision}>

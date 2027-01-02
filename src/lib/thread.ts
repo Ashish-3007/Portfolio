@@ -5,6 +5,9 @@ export const TAU = Math.PI * 2;
 export const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const ease = (v: number) => v * v * (3 - 2 * v);
 
+// True when someone has asked for less motion. The thread then keeps one shape instead of moving with the scroll.
+export const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 // Sizes the canvas to its box and clears it.
 export function fit(canvas: HTMLCanvasElement) {
   const d = Math.min(devicePixelRatio || 1, 2);
@@ -54,6 +57,8 @@ type Thread = {
   /** How far the knot spreads sideways and up and down. */
   rx: number;
   ry: number;
+  /** Moves the knot sideways without moving the ends. */
+  lean?: number;
   /** 0 is a knot, 1 is straight. The right end comes loose first. */
   t: number;
   shape?: (u: number) => number;
@@ -62,7 +67,7 @@ type Thread = {
   to?: number;
 };
 
-export function thread({ x0, x1, y, rx, ry, t, shape = () => 0, from = 0.12, to = 0.95 }: Thread) {
+export function thread({ x0, x1, y, rx, ry, lean = 0, t, shape = () => 0, from = 0.12, to = 0.95 }: Thread) {
   const points: Point[] = [];
   const count = 640;
   for (let i = 0; i <= count; i++) {
@@ -72,14 +77,14 @@ export function thread({ x0, x1, y, rx, ry, t, shape = () => 0, from = 0.12, to 
     const dx = Math.sin(TAU * 3 * u + 0.7) * 0.62 + Math.sin(TAU * 8 * u + 1.1) * 0.38;
     const dy = Math.sin(TAU * 5 * u + 0.4) * 0.6 + Math.cos(TAU * 11 * u + 2) * 0.4;
     points.push([
-      x0 + (x1 - x0) * u + dx * rx * knot,
+      x0 + (x1 - x0) * u + (dx * rx + lean) * knot,
       y(u) + dy * ry * knot + shape(u) * ease(clamp(t * 1.4 - 0.4 * (1 - u))),
     ]);
   }
   return points;
 }
 
-// Runs `update` now and again whenever the page scrolls or changes size, at most once a frame.
+// Runs `update` now and again whenever the page scrolls, changes size or loses a drawing, at most once a frame.
 // Call it from useLayoutEffect, so it stops before the page it draws on is taken away.
 export function onScroll(update: () => void) {
   let frame = 0;
@@ -94,10 +99,13 @@ export function onScroll(update: () => void) {
   const size = new ResizeObserver(ask);
   size.observe(document.body);
   addEventListener("resize", ask);
+  // Browsers can drop a canvas and hand it back empty, mostly on phones. Draw it again when they do.
+  addEventListener("contextrestored", ask, true);
   return () => {
     cancelAnimationFrame(frame);
     removeEventListener("scroll", ask);
     removeEventListener("resize", ask);
+    removeEventListener("contextrestored", ask, true);
     size.disconnect();
   };
 }
